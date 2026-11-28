@@ -10,6 +10,7 @@ import { LeadFormSection } from "@/components/forms/LeadFormSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { StudyPermitSharesChart } from "@/components/charts/StudyPermitSharesChart";
 
 const PATH = "/admission-in-canada";
 const TITLE = "Admission in Canada";
@@ -279,16 +280,7 @@ export default function AdmissionInCanadaPage() {
           Canada (IRCC) issues to authorize you to study in Canada. Most students apply before travelling. If your entire course lasts six
           months or less and you can complete it within your authorized stay, you may qualify for an exemption.
         </p>
-        <Figure
-          src="/images/pages/admission-citizenship-table-baaa29af.webp"
-          alt="Table of study permit holders by country of citizenship: India 51,900; China 33,970; Nigeria 16,770; Philippines 11,470; Ukraine 9,910; South Korea 7,390; Vietnam 7,065; Iran 5,705; Bangladesh 4,110; Algeria 3,950; Morocco 3,365; Ghana 2,995; Pakistan 2,715; Nepal 2,385; United Arab Emirates 130."
-          caption="Study permit holders in 2026"
-        />
-        <Figure
-          src="/images/pages/admission-citizenship-shares-bb3f3545.webp"
-          alt="Bar chart of study permit shares by citizenship: India 19.7%, China 12.9%, Nigeria 6.4%, Philippines 4.4%, Ukraine 3.8%, South Korea 2.8%, Vietnam 2.7%, Iran 2.2%, Bangladesh 1.6%, Algeria 1.5%, Morocco 1.3%, Ghana 1.1%, Pakistan 1.0%, Nepal 0.9%, United Arab Emirates 0.05%."
-          caption="Study permit holders by citizenship in 2026"
-        />
+        <StudyPermitSharesChart caption="Study permit holders by citizenship in 2026" />
         <h3>How IRCC Reviews Your Study Permit Application</h3>
         <p>
           A country&apos;s study permit results provide context, but they cannot tell you how IRCC will decide your application. IRCC will
