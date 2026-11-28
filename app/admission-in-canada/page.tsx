@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, BookOpenCheck, Briefcase, Building2, CalendarClock, FileCheck2, Gavel, Info, Lightbulb, RefreshCcw, Send } from "lucide-react";
@@ -11,6 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { StudyPermitSharesChart } from "@/components/charts/StudyPermitSharesChart";
+import { FieldsTable, UniversitiesTable } from "@/components/charts/DataTables";
 
 const PATH = "/admission-in-canada";
 const TITLE = "Admission in Canada";
@@ -30,16 +30,6 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
 }
 
 const IRCC = "https://www.canada.ca/en/immigration-refugees-citizenship/services";
-
-/** Figure with caption. Images are in public/images/pages/. */
-function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
-  return (
-    <figure className="not-prose my-10">
-      <Image src={src} alt={alt} width={1600} height={900} sizes="(min-width: 1024px) 900px, 95vw" className="h-auto w-full" />
-      <figcaption className="mt-2 text-center text-sm text-slate">{caption}</figcaption>
-    </figure>
-  );
-}
 
 function InfoCard({ icon: Icon, title, children }: { icon: typeof Info; title: string; children: ReactNode }) {
   return (
@@ -175,11 +165,7 @@ export default function AdmissionInCanadaPage() {
 
       {/* 1. University choice */}
       <Section id="university" title="Why Your University Offer Matters">
-        <Figure
-          src="/images/pages/admission-universities-310cbc6f.webp"
-          alt="Table of Canada's top universities by international enrolment: University of Toronto, Ontario, 29,367; University of British Columbia, 14,799; Université de Montréal, 12,141; McGill University, 10,929; University of Ottawa, 9,528; York University, 8,745; University of Alberta, 8,325; University of Waterloo, 7,626; Concordia University, 7,320; Thompson Rivers University, 7,203; University of Manitoba, 6,690; University of Calgary, 6,477; McMaster University, 5,937; Université Laval, 5,838; Simon Fraser University, 5,826."
-          caption="International enrolments by university in 2026"
-        />
+        <UniversitiesTable note="International enrolments by university in 2026" />
         <p>
           An offer from a reputable Canadian university gives you a strong starting point for your study permit application. IRCC
           verifies your <Ext href={`${IRCC}/study-canada/study-permit/get-documents.html`}>letter of acceptance</Ext> with the university
@@ -209,11 +195,7 @@ export default function AdmissionInCanadaPage() {
 
       {/* 2. Program and future */}
       <Section id="program" title="Choose a Program With Your Future in Mind" grey>
-        <Figure
-          src="/images/pages/admission-fields-3562a60c.webp"
-          alt="Table of international graduates by field of study, men and women: Business and administration 58,917 and 54,678; Mathematics and computer and information sciences 23,421 and 12,882; Engineering and engineering technology 20,697 and 7,308; Social and behavioural sciences 6,189 and 14,364; Health care 5,322 and 14,421; Trades, services, natural resources and conservation 9,102 and 7,812; Arts and humanities 5,169 and 6,222; Science and science technology 4,029 and 5,577; Education and teaching 426 and 1,572; Legal professions and studies 561 and 918."
-          caption="International graduates by field of study in 2026"
-        />
+        <FieldsTable note="International graduates by field of study in 2026" />
         <h3>Work in Canada After Graduation</h3>
         <p>
           If you want to work in Canada after graduation, start planning before you enrol. A{" "}
