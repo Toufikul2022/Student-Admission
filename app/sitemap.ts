@@ -7,6 +7,7 @@ import { DRAFTED, reviewDates } from "@/content/review-dates";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "/",
+    "/admission-in-canada",
     "/find-university",
     "/find-university/programs",
     "/contact",
