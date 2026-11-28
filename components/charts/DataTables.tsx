@@ -15,8 +15,8 @@ function DataTable({
   note,
 }: {
   title: string;
-  headers: [string, string, string];
-  rows: { color: string; cells: [ReactNode, ReactNode, ReactNode]; bold: [boolean, boolean, boolean]; numeric: [boolean, boolean, boolean] }[];
+  headers: string[];
+  rows: { color: string; cells: ReactNode[]; bold: boolean[]; numeric: boolean[] }[];
   note?: string;
 }) {
   return (
@@ -113,6 +113,42 @@ export function FieldsTable({ note }: { note?: string }) {
         cells: [name, fmt(men), fmt(women)],
         bold: [false, b === 1 || b === 3, b === 2 || b === 3],
         numeric: [false, true, true],
+      }))}
+    />
+  );
+}
+
+const ROW_COLORS = ["#B8387F", "#8DB63C", "#3B7DDD", "#F5A02E", "#1AA08C", "#1A9DB8", "#F28C3C", "#E6B800", "#6C84CC"];
+const CITIZENSHIP: [string, number][] = [
+  ["India", 51900],
+  ["China", 33970],
+  ["Nigeria", 16770],
+  ["Philippines", 11470],
+  ["Ukraine", 9910],
+  ["South Korea", 7390],
+  ["Vietnam", 7065],
+  ["Iran", 5705],
+  ["Bangladesh", 4110],
+  ["Algeria", 3950],
+  ["Morocco", 3365],
+  ["Ghana", 2995],
+  ["Pakistan", 2715],
+  ["Nepal", 2385],
+  ["United Arab Emirates", 130],
+];
+
+/** Two-column table (from Study_Permit_Holders_by_Citizenship.html). */
+export function CitizenshipTable({ note }: { note?: string }) {
+  return (
+    <DataTable
+      title="Study permit holders by citizenship"
+      headers={["Country of citizenship", "Study permit holders"]}
+      note={note}
+      rows={CITIZENSHIP.map(([name, n], i) => ({
+        color: ROW_COLORS[i % ROW_COLORS.length],
+        cells: [name, fmt(n)],
+        bold: [false, i < 2],
+        numeric: [false, true],
       }))}
     />
   );

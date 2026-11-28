@@ -10,7 +10,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { StudyPermitSharesChart } from "@/components/charts/StudyPermitSharesChart";
-import { FieldsTable, UniversitiesTable } from "@/components/charts/DataTables";
+import { CitizenshipTable, FieldsTable, UniversitiesTable } from "@/components/charts/DataTables";
+import { ViewTabs } from "@/components/charts/ViewTabs";
 
 const PATH = "/admission-in-canada";
 const TITLE = "Admission in Canada";
@@ -262,7 +263,13 @@ export default function AdmissionInCanadaPage() {
           Canada (IRCC) issues to authorize you to study in Canada. Most students apply before travelling. If your entire course lasts six
           months or less and you can complete it within your authorized stay, you may qualify for an exemption.
         </p>
-        <StudyPermitSharesChart caption="Study permit holders by citizenship in 2026" />
+        <ViewTabs
+          label="Study permit holders by citizenship: choose graph or table"
+          views={[
+            { name: "Graph", content: <StudyPermitSharesChart caption="Study permit holders by citizenship in 2026" /> },
+            { name: "Table", content: <CitizenshipTable note="Study permit holders by citizenship in 2026" /> },
+          ]}
+        />
         <h3>How IRCC Reviews Your Study Permit Application</h3>
         <p>
           A country&apos;s study permit results provide context, but they cannot tell you how IRCC will decide your application. IRCC will
