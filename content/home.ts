@@ -46,7 +46,7 @@ export const heroSlider = [
 
 /** Home page hero: one heading and one button (no paragraph, no slides). */
 export const hero = {
-  title: "We help you build a study plan for Canadian PR with real data",
+  title: "We Help You Build a Study Plan for Canadian PR With Real Data",
   cta: { label: "Speak to an Advisor", href: "/contact" },
 };
 
