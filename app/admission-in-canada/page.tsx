@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, BookOpenCheck, Briefcase, Building2, CalendarClock, FileCheck2, Gavel, Info, Lightbulb, RefreshCcw, Send } from "lucide-react";
-import { PageHero } from "@/components/ui/PageHero";
+import { PhotoHero } from "@/components/ui/PhotoHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Faq } from "@/components/home/Faq";
@@ -162,7 +162,13 @@ export default function AdmissionInCanadaPage() {
   return (
     <>
       <JsonLd data={articleSchema({ title: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-11-28", dateModified: "2026-11-28" })} />
-      <PageHero crumbs={[{ name: TITLE, href: PATH }]} title="Study in Canada and Plan What Comes Next" image="study-in-canada" />
+      <PhotoHero
+        src="/images/pages/admission-hero-ed28e2e3.webp"
+        alt="University campus in autumn at dusk, with maple trees and a Canadian flag"
+        title="Study in Canada and Plan What Comes Next"
+        crumbs={[{ name: TITLE, href: PATH }]}
+        cta={{ label: "Explore the guide", href: "#university" }}
+      />
 
       {/* 1. University choice */}
       <Section id="university" title="Why Your University Offer Matters">

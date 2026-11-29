@@ -247,3 +247,18 @@ h3 {
   .data-table thead th { font-size: 16px; padding: 14px 14px 18px; }
   .data-table tbody td, .data-table tbody th { padding: 11px 14px; }
 }
+
+/* Photo hero heading animation (components/ui/PhotoHero.tsx) */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hero-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-word, .hero-cta { opacity: 0; animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.hero-bar { transform-origin: left; animation: hero-grow 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-cta, .hero-bar { opacity: 1; animation: none; transform: none; filter: none; }
+}
