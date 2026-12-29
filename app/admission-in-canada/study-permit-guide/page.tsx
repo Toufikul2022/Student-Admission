@@ -9,6 +9,7 @@ import { DataTable } from "@/components/charts/DataTables";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { GuideContentsButton } from "@/components/ui/GuideContentsButton";
 
 const PATH = "/admission-in-canada/study-permit-guide";
 const TITLE = "Canadian Study Permit Application Guide";
@@ -34,8 +35,8 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
 
 function GuideSection({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="scroll-mt-28 border-t border-line pt-10 first:border-t-0 first:pt-0 sm:pt-12">
-      <h2 id={id} className="flex scroll-mt-28 items-start gap-3 text-2xl leading-tight font-bold text-ink sm:text-3xl">
+    <section aria-labelledby={id} className="scroll-mt-24 border-t border-line pt-8 first:border-t-0 first:pt-0 sm:scroll-mt-28 sm:pt-12">
+      <h2 id={id} className="flex scroll-mt-24 sm:scroll-mt-28 items-start gap-3 text-2xl leading-tight font-bold text-ink sm:text-3xl">
         <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-600 text-base text-white sm:mt-1 sm:size-9">
           {n}
         </span>
@@ -48,7 +49,7 @@ function GuideSection({ id, n, title, children }: { id: string; n: number; title
 
 function Sub({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h3 id={id} className="scroll-mt-28 !text-xl">
+    <h3 id={id} className="scroll-mt-24 !text-xl sm:scroll-mt-28">
       {children}
     </h3>
   );
@@ -267,12 +268,12 @@ export default function StudyPermitGuidePage() {
       </section>
 
       {/* Guide body with contents */}
-      <section aria-label="Study permit guide" className="border-t border-line py-10 sm:py-16">
+      <section aria-label="Study permit guide" className="border-t border-line py-8 sm:py-16">
         <Container className="max-w-6xl">
           <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
             {/* Contents: collapsible on phones and tablets, sticky sidebar on desktop */}
             <nav aria-label="Explore the study permit guide" className="mb-10 lg:mb-0">
-              <details className="group rounded-2xl border border-line bg-white p-4 lg:hidden">
+              <details id="guide-toc" className="group scroll-mt-24 rounded-2xl border border-line bg-white p-4 lg:hidden">
                 <summary className="flex cursor-pointer list-none items-center gap-2.5 font-bold text-ink [&::-webkit-details-marker]:hidden">
                   <BookOpenCheck aria-hidden="true" className="size-5 text-primary-600" />
                   Explore the study permit guide
@@ -289,7 +290,7 @@ export default function StudyPermitGuidePage() {
               </div>
             </nav>
 
-            <div className="min-w-0 space-y-12 sm:space-y-14">
+            <div className="min-w-0 space-y-10 sm:space-y-14">
               <GuideSection id="sp-1" n={1} title="What is a study permit?">
                 <p>
                   A study permit is the document that allows most foreign nationals to study at designated learning institutions in Canada. Certain
@@ -322,7 +323,7 @@ export default function StudyPermitGuidePage() {
                   title="Educational Pathways and What to Explain"
                   mobile="stack"
                   headers={["Educational pathway", "What a well-prepared application should explain"]}
-                  mobileLabels={["Educational pathway", "What to explain"]}
+                  mobileLabels={["Educational pathway", ""]}
                   rows={rowsOf([
                     ["Primary and secondary school", "The child’s educational needs, admission, living and care arrangements, parental consent where relevant, funding and the accompanying family’s immigration arrangements."],
                     ["Certificate or diploma", "The practical skills or occupational preparation the program offers and how they fit the applicant’s background and plans."],
@@ -370,7 +371,7 @@ export default function StudyPermitGuidePage() {
                   title="Application Situations and Key Issues"
                   mobile="stack"
                   headers={["Application situation", "Issues that need particular attention"]}
-                  mobileLabels={["Application situation", "Key issues"]}
+                  mobileLabels={["Application situation", ""]}
                   rows={rowsOf([
                     ["First application from abroad", "Admission, educational purpose, funding, temporary intent, immigration history and any previous refusals."],
                     ["First application while in Canada", "Eligibility to apply inland, current status, lawful authority to begin studying and the ordinary study permit requirements."],
@@ -591,7 +592,7 @@ export default function StudyPermitGuidePage() {
                   title="Home-Country Ties: Areas of Connection"
                   mobile="stack"
                   headers={["Area of connection", "Examples that may be relevant"]}
-                  mobileLabels={["Area of connection", "Examples"]}
+                  mobileLabels={["Area of connection", ""]}
                   rows={rowsOf([
                     ["Immediate family", "A spouse or partner, children, parents or siblings who remain outside Canada, with an accurate account of who is travelling."],
                     ["Care and support responsibilities", "Genuine caregiving duties, dependants and continuing financial responsibilities."],
@@ -730,7 +731,7 @@ export default function StudyPermitGuidePage() {
                     title="Common Study Permit Refusal Concerns"
                     mobile="stack"
                     headers={["Refusal concern", "What our comprehensive article covers"]}
-                    mobileLabels={["Refusal concern", "What the article covers"]}
+                    mobileLabels={["Refusal concern", ""]}
                     rows={rowsOf(
                       (
                         [
@@ -1043,6 +1044,7 @@ export default function StudyPermitGuidePage() {
         </Container>
       </section>
 
+      <GuideContentsButton items={toc} watchId="guide-toc" />
       <LeadFormSection />
     </>
   );

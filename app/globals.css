@@ -298,6 +298,7 @@ h3 {
     color: #5b6478;
   }
   .data-table--stack td.n { text-align: left; }
+  .data-table--stack tbody td[data-label=""]::before { display: none; }
   /* stack-grid: values side by side, last value full width when the count is odd */
   .data-table--grid tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
   .data-table--grid tbody th { grid-column: 1 / -1; }
