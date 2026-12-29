@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "/",
     "/admission-in-canada",
+    "/pr-targeted-study-program",
     "/find-university",
     "/find-university/programs",
     "/contact",

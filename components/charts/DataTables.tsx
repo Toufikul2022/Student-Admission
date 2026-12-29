@@ -6,25 +6,29 @@ import type { CSSProperties, ReactNode } from "react";
  * Real HTML tables, so they are readable by screen readers and search engines.
  */
 const fmt = (n: number) => n.toLocaleString("en-US");
-const UNDERLINES = ["#a07cf0", "#3cc9e6", "#2fd6b4"];
+const UNDERLINES = ["#a07cf0", "#3cc9e6", "#2fd6b4", "#e8c25a"];
 
-function DataTable({
+export function DataTable({
   title,
   headers,
   rows,
   note,
+  label,
 }: {
-  title: string;
+  /** Optional; omit for a table that sits under its own section heading */
+  title?: string;
   headers: string[];
   rows: { color: string; cells: ReactNode[]; bold: boolean[]; numeric: boolean[] }[];
   note?: string;
+  /** Accessible name when there is no visible title */
+  label?: string;
 }) {
   return (
     <figure className="not-prose my-10">
-      <h4 className="mb-5 text-center text-2xl font-bold text-ink sm:text-3xl">{title}</h4>
+      {title && <h4 className="mb-5 text-center text-2xl font-bold text-ink sm:text-3xl">{title}</h4>}
       <div className="data-table-wrap" tabIndex={0}>
         <table className="data-table">
-          <caption className="sr-only">{title}</caption>
+          {(title || label) && <caption className="sr-only">{title || label}</caption>}
           <thead>
             <tr>
               {headers.map((h, i) => (
