@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/admission-in-canada",
     "/pr-targeted-study-program",
+    "/best-province-for-student-pr",
     "/find-university",
     "/find-university/programs",
     "/contact",
