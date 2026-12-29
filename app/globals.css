@@ -298,6 +298,11 @@ h3 {
     color: #5b6478;
   }
   .data-table--stack td.n { text-align: left; }
+  /* stack-grid: values side by side, last value full width when the count is odd */
+  .data-table--grid tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .data-table--grid tbody th { grid-column: 1 / -1; }
+  .data-table--grid tbody td:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .data-table--grid tbody td + td:not(:last-child), .data-table--grid tbody td:nth-child(3) { border-left: 1px solid #e3e8f0; }
 }
 
 /* Photo hero heading animation (components/ui/PhotoHero.tsx) */

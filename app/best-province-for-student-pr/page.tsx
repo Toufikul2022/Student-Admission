@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowUp,
   BriefcaseBusiness,
   Calculator,
   Cpu,
@@ -387,7 +388,7 @@ export default function BestProvinceForStudentPrPage() {
         title={TITLE}
         crumbs={[{ name: "Best Province for Student PR", href: PATH }]}
         cta={{ label: "Compare provinces", href: "#by-province" }}
-        imageClassName="object-[70%_center]"
+        imageClassName="object-right sm:object-[70%_center]"
       />
 
       {/* Intro */}
@@ -477,7 +478,7 @@ export default function BestProvinceForStudentPrPage() {
 
       {/* One section per province */}
       {provinces.map((p, i) => (
-        <section key={p.id} aria-labelledby={p.id} className={i % 2 === 0 ? "bg-mist py-12 sm:py-16" : "py-12 sm:py-16"}>
+        <section key={p.id} aria-labelledby={p.id} className={i % 2 === 0 ? "bg-mist py-10 sm:py-16" : "py-10 sm:py-16"}>
           <Container className="max-w-5xl">
             <SectionHeading id={p.id} title={p.name} underline className="scroll-mt-24" />
             <figure className="rounded-2xl border border-line bg-white p-3 sm:p-6">
@@ -509,17 +510,29 @@ export default function BestProvinceForStudentPrPage() {
             <div className="prose-guide mt-8">
               <p>{p.intro}</p>
             </div>
-            <h3 className="mt-8 text-xl font-bold text-ink">In-demand fields of study</h3>
-            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            <h3 className="mt-6 text-lg font-bold text-ink sm:mt-8 sm:text-xl">In-demand fields of study</h3>
+            <ul className="mt-3 grid gap-3 sm:mt-4 sm:gap-4 md:grid-cols-3">
               {p.fields.map((f) => (
-                <li key={f.label} className="rounded-2xl border border-line bg-white p-5" style={{ borderTop: `4px solid ${COLORS[i]}` }}>
-                  <f.icon aria-hidden="true" className="size-7 text-primary-600" strokeWidth={1.75} />
-                  <p className="mt-3 font-bold text-ink">{f.label}</p>
-                  <p className="mt-1 leading-relaxed text-ink/80">{f.text}</p>
+                <li
+                  key={f.label}
+                  className="rounded-xl border border-line border-l-4 border-l-(--c) bg-white p-4 sm:rounded-2xl sm:p-5 md:border-l md:border-t-4 md:border-l-line md:border-t-(--c)"
+                  style={{ "--c": COLORS[i] } as CSSProperties}
+                >
+                  <div className="flex items-center gap-2.5 md:block">
+                    <f.icon aria-hidden="true" className="size-5 shrink-0 text-primary-600 md:size-7" strokeWidth={1.75} />
+                    <p className="font-bold text-ink md:mt-3">{f.label}</p>
+                  </div>
+                  <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/80 sm:text-base">{f.text}</p>
                 </li>
               ))}
             </ul>
             <Note icon={Lightbulb}>{p.tip}</Note>
+            <p className="mt-5 text-right">
+              <a href="#by-province" className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-primary-700 hover:underline">
+                <ArrowUp aria-hidden="true" className="size-4" />
+                All provinces
+              </a>
+            </p>
           </Container>
         </section>
       ))}
@@ -535,16 +548,16 @@ export default function BestProvinceForStudentPrPage() {
           </p>
           <ol className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {chooseSteps.map((s, i) => (
-              <li key={s.title} className="flex flex-col rounded-2xl border border-line bg-white p-5 sm:p-6">
+              <li key={s.title} className="flex flex-col rounded-2xl border border-line bg-white p-4 sm:p-6">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-600 font-bold text-white">{i + 1}</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-bold text-white sm:size-10 sm:text-base">{i + 1}</span>
                   <s.icon aria-hidden="true" className="size-7 text-primary-600" strokeWidth={1.75} />
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-ink">
+                <h3 className="mt-3 text-lg font-bold text-ink sm:mt-4">
                   <span className="sr-only">Step {i + 1}: </span>
                   {s.title}
                 </h3>
-                <p className="mt-2 leading-relaxed text-ink/80">{s.body}</p>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink/80 sm:mt-2 sm:text-base">{s.body}</p>
               </li>
             ))}
           </ol>
@@ -560,7 +573,8 @@ export default function BestProvinceForStudentPrPage() {
       <Section id="pnp" title="Provincial Nomination by Province" grey>
         <DataTable
           label="Study permit holders and provincial nomination (PNP) allocation by province"
-          mobile="stack"
+          mobile="stack-grid"
+          mobileLabels={["Province", "Study permits", "PNP allocation", "PNP %"]}
           headers={["Province", "Study Permit Holders", "Provincial Nomination (PNP) Allocation", "PNP %"]}
           rows={PNP.map(([name, permits, alloc, pct], i) => {
             const mb = name === "Manitoba";
