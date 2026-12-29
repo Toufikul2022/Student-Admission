@@ -14,6 +14,7 @@ export function DataTable({
   rows,
   note,
   label,
+  mobile,
 }: {
   /** Optional; omit for a table that sits under its own section heading */
   title?: string;
@@ -22,12 +23,14 @@ export function DataTable({
   note?: string;
   /** Accessible name when there is no visible title */
   label?: string;
+  /** Phone layout (under 640px): "stack" turns each row into a labelled card, "fit" drops the sideways scroll. Default: scroll sideways. */
+  mobile?: "stack" | "fit";
 }) {
   return (
     <figure className="not-prose my-10">
-      {title && <h4 className="mb-5 text-center text-2xl font-bold text-ink sm:text-3xl">{title}</h4>}
-      <div className="data-table-wrap" tabIndex={0}>
-        <table className="data-table">
+      {title && <h4 className="mb-5 text-center text-xl leading-snug font-bold text-ink sm:text-3xl">{title}</h4>}
+      <div className={mobile ? `data-table-wrap data-table-wrap--${mobile}` : "data-table-wrap"} tabIndex={mobile ? undefined : 0}>
+        <table className={mobile ? `data-table data-table--${mobile}` : "data-table"}>
           {(title || label) && <caption className="sr-only">{title || label}</caption>}
           <thead>
             <tr>
@@ -43,7 +46,7 @@ export function DataTable({
               <tr key={ri} style={{ "--c": r.color } as CSSProperties}>
                 <th scope="row">{r.cells[0]}</th>
                 {r.cells.slice(1).map((cell, j) => (
-                  <td key={j} className={[r.numeric[j + 1] ? "n" : "", r.bold[j + 1] ? "b" : ""].join(" ").trim() || undefined}>
+                  <td key={j} data-label={headers[j + 1]} className={[r.numeric[j + 1] ? "n" : "", r.bold[j + 1] ? "b" : ""].join(" ").trim() || undefined}>
                     {cell}
                   </td>
                 ))}

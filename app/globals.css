@@ -248,6 +248,58 @@ h3 {
   .data-table tbody td, .data-table tbody th { padding: 11px 14px; }
 }
 
+/* Phone layouts for DataTable (mobile="fit" | "stack") */
+@media (max-width: 640px) {
+  .data-table--fit { min-width: 0; font-size: 14px; }
+  .data-table--fit thead th { font-size: 14px; padding: 12px 10px 18px; }
+  .data-table--fit tbody td, .data-table--fit tbody th { padding: 10px 12px; }
+
+  .data-table-wrap--stack { overflow: visible; box-shadow: none; background: transparent; border-radius: 0; }
+  .data-table--stack, .data-table--stack tbody, .data-table--stack tr, .data-table--stack th, .data-table--stack td { display: block; }
+  .data-table--stack { min-width: 0; font-size: 15px; }
+  .data-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .data-table--stack tbody tr {
+    margin-bottom: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    border-left: 5px solid var(--c);
+    background: #fff;
+    box-shadow: 0 4px 16px rgb(15 30 70 / 0.09);
+  }
+  .prose-guide .data-table--stack tbody th,
+  .data-table--stack tbody th {
+    border-left: 0;
+    border-top: 0;
+    border-radius: 0 !important;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .prose-guide .data-table--stack tbody td,
+  .data-table--stack tbody td,
+  .prose-guide .data-table--stack tbody tr:nth-child(even) td,
+  .data-table--stack tbody tr:nth-child(even) td {
+    background: #fff;
+    border-right: 0 !important;
+    border-radius: 0 !important;
+    padding: 10px 14px;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .data-table--stack tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5b6478;
+  }
+  .data-table--stack td.n { text-align: left; }
+}
+
 /* Photo hero heading animation (components/ui/PhotoHero.tsx) */
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(0.6em); filter: blur(4px); }

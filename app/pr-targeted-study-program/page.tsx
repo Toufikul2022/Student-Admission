@@ -38,7 +38,7 @@ const COLORS = ["#B8387F", "#8DB63C", "#3B7DDD", "#F5A02E", "#1AA08C", "#1A9DB8"
 
 function Section({ id, title, children, grey }: { id: string; title: string; children: ReactNode; grey?: boolean }) {
   return (
-    <section aria-labelledby={id} className={grey ? "bg-mist py-16 sm:py-20" : "py-16 sm:py-20"}>
+    <section aria-labelledby={id} className={grey ? "bg-mist py-12 sm:py-20" : "py-12 sm:py-20"}>
       <Container className="max-w-5xl">
         <SectionHeading id={id} title={title} underline />
         <div className="prose-guide">{children}</div>
@@ -49,7 +49,7 @@ function Section({ id, title, children, grey }: { id: string; title: string; chi
 
 function Note({ children }: { children: ReactNode }) {
   return (
-    <p className="not-prose mt-6 flex gap-3 rounded-xl border-l-4 border-primary-600 bg-white p-4 text-ink shadow-card">
+    <p className="not-prose mt-6 flex gap-3 rounded-xl border-l-4 border-primary-600 bg-white p-4 text-[0.95rem] leading-relaxed text-ink shadow-card sm:text-base">
       <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
       <span>{children}</span>
     </p>
@@ -155,10 +155,10 @@ export default function PrTargetedStudyProgramPage() {
       />
 
       {/* Intro */}
-      <section className="py-16 sm:py-20">
+      <section className="py-10 sm:py-20">
         <Container className="max-w-5xl">
           <div className="prose-guide">
-            <p className="text-xl leading-relaxed">
+            <p className="text-lg leading-relaxed sm:text-xl">
               Choosing the right field of study is one of the most important decisions international students make when
               planning their education and future in Canada. Students should consider the program&apos;s length, career
               opportunities, occupational requirements and the labour market needs of the province where they intend to
@@ -181,12 +181,12 @@ export default function PrTargetedStudyProgramPage() {
       </section>
 
       {/* Six steps */}
-      <section aria-labelledby="choosing" id="choosing-section" className="scroll-mt-24 bg-mist py-16 sm:py-20">
+      <section aria-labelledby="choosing" id="choosing-section" className="scroll-mt-24 bg-mist py-12 sm:py-20">
         <Container className="max-w-6xl">
           <SectionHeading id="choosing" title="Choosing the Right Study Program" underline />
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="flex flex-col rounded-2xl border border-line bg-white p-6">
+              <li key={s.title} className="flex flex-col rounded-2xl border border-line bg-white p-5 sm:p-6">
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-600 font-bold text-white">{i + 1}</span>
                   <s.icon aria-hidden="true" className="size-7 text-primary-600" strokeWidth={1.75} />
@@ -213,6 +213,7 @@ export default function PrTargetedStudyProgramPage() {
         </p>
         <DataTable
           label="PGWP eligibility by institution type"
+          mobile="fit"
           headers={["Institution type", "PGWP eligibility"]}
           rows={[
             ["Public university", "Eligible programs only; verify the exact program."],
@@ -244,7 +245,7 @@ export default function PrTargetedStudyProgramPage() {
           {pgwpLengths.map(([title, len, body], i) => (
             <div
               key={title}
-              className={`rounded-2xl border border-line bg-white p-6 ${i === pgwpLengths.length - 1 ? "sm:col-span-2" : ""}`}
+              className={`rounded-2xl border border-line bg-white p-5 sm:p-6 ${i === pgwpLengths.length - 1 ? "sm:col-span-2" : ""}`}
               style={{ borderLeft: `5px solid ${COLORS[i]}` }}
             >
               <h3 className="!mt-0 text-lg font-bold text-ink">{title}</h3>
@@ -265,6 +266,7 @@ export default function PrTargetedStudyProgramPage() {
         </p>
         <DataTable
           label="Program examples with annual tuition, PGWP length and post-graduation salary"
+          mobile="stack"
           headers={["Program", "Annual tuition (CAD)", "PGWP length", "Post-graduation salary (CAD)"]}
           rows={[
             ["2-year public college diploma (in-demand field)", "$22,000", "Up to 3 years", "$75,000"],
@@ -296,6 +298,7 @@ export default function PrTargetedStudyProgramPage() {
         </p>
         <DataTable
           label="International student enrolments by field of study"
+          mobile="fit"
           headers={["Field of Study", "Enrolments"]}
           rows={[
             ["Business and administration", 170000],
@@ -320,6 +323,7 @@ export default function PrTargetedStudyProgramPage() {
 
         <DataTable
           title="Study Programs Connected to Priority Occupations and Labour Market Needs"
+          mobile="stack"
           headers={["Field / program examples", "Potential careers", "Future PR consideration"]}
           rows={[
             ["Nursing: registered, practical and psychiatric nursing", "Registered or practical nursing; psychiatric nursing", "Health care and social services"],
@@ -354,7 +358,7 @@ export default function PrTargetedStudyProgramPage() {
           projected job openings are in occupations requiring post-secondary education or in management positions.
         </p>
         <p>Labour shortages are expected to be concentrated in the following sectors:</p>
-        <ul className="not-prose mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="not-prose mt-5 grid !list-none gap-3 !pl-0 sm:grid-cols-2 lg:grid-cols-3">
           {sectors.map((s) => (
             <li key={s.label} className="!mt-0 flex items-center gap-3 rounded-xl border border-line bg-white p-4 font-semibold text-ink">
               <s.icon aria-hidden="true" className="size-6 shrink-0 text-primary-600" strokeWidth={1.75} />
@@ -378,14 +382,14 @@ export default function PrTargetedStudyProgramPage() {
       </Section>
 
       {/* CanEdu */}
-      <section aria-labelledby="plan" className="py-16 sm:py-20">
+      <section aria-labelledby="plan" className="py-12 sm:py-20">
         <Container className="max-w-5xl">
-          <div className="rounded-3xl bg-primary-700 p-8 text-white sm:p-12">
+          <div className="-mx-1 rounded-2xl bg-primary-700 p-6 text-white sm:mx-0 sm:rounded-3xl sm:p-12">
             <BriefcaseBusiness aria-hidden="true" className="size-10 text-white/80" strokeWidth={1.5} />
-            <h2 id="plan" className="mt-4 text-3xl font-bold sm:text-4xl">
+            <h2 id="plan" className="mt-4 text-2xl font-bold sm:text-4xl">
               Plan Your Studies with CanEdu Pathway
             </h2>
-            <div className="mt-5 space-y-4 text-lg leading-relaxed text-white/90 [&_a]:font-semibold [&_a]:text-white [&_a]:underline">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg [&_a]:font-semibold [&_a]:text-white [&_a]:underline">
               <p>
                 Choosing the right field of study is an important step towards building a successful career and pursuing
                 permanent residence in Canada. Your choice of program should reflect not only your academic interests and
@@ -418,7 +422,7 @@ export default function PrTargetedStudyProgramPage() {
                 Canada.
               </p>
             </div>
-            <Button href="/contact" variant="white" size="lg" className="mt-8">
+            <Button href="/contact" variant="white" size="lg" className="mt-8 w-full sm:w-auto">
               Speak to an Advisor
             </Button>
           </div>
