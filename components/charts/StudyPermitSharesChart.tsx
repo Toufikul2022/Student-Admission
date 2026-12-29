@@ -71,18 +71,51 @@ function buildSvg() {
   return s;
 }
 
+/** Phone version: horizontal 3D bars that fit a 360px-wide screen without sideways scrolling. */
+function buildMobileSvg() {
+  const lx = 112, row = 34, h = 20, dx = 6, dy = 5, scale = 7.6, minLen = 30;
+  let s = `<line x1="${lx}" x2="${lx}" y1="4" y2="${12 + DATA.length * row}" stroke="#e3e8f0" stroke-width="1.5"/>`;
+  DATA.forEach(([n, v, c], i) => {
+    const y = 12 + i * row, x = lx, L = minLen + v * scale;
+    const top = `${x},${y} ${x + dx},${y - dy} ${x + L + dx},${y - dy} ${x + L},${y}`;
+    const side = `${x + L},${y} ${x + L + dx},${y - dy} ${x + L + dx},${y + h - dy} ${x + L},${y + h}`;
+    s += `<g><polygon points="${top}" fill="${c}"/><polygon points="${top}" fill="#fff" opacity=".28"/>`;
+    s += `<polygon points="${side}" fill="${c}"/><polygon points="${side}" fill="#000" opacity=".28"/>`;
+    s += `<rect x="${x}" y="${y}" width="${L}" height="${h}" fill="${c}"/><rect x="${x}" y="${y}" width="${L}" height="${h}" fill="#000" opacity=".06"/>`;
+    s += `<svg x="${x}" y="${y}" width="28" height="${h}" viewBox="0 0 60 40" preserveAspectRatio="none">${FLAGS[n]}</svg>`;
+    s += `<rect x="${x}" y="${y}" width="${L}" height="${h}" fill="none" stroke="#000" stroke-opacity=".12"/>`;
+    const label = n === "United Arab Emirates" ? "UAE" : n;
+    s += `<text x="${lx - 8}" y="${y + h / 2 + 4.5}" text-anchor="end" font-size="13" font-weight="600" fill="#5b6780">${label}</text>`;
+    s += `<text x="${x + L + dx + 6}" y="${y + h / 2 + 4.5}" font-size="13" font-weight="700" fill="#1b2a49">${Number.isInteger(v) ? v.toFixed(1) : v}%</text>`;
+    s += "</g>";
+  });
+  return s;
+}
+
 const SVG = buildSvg();
+const MOBILE_SVG = buildMobileSvg();
+const MOBILE_H = 12 + DATA.length * 34;
+
+const LABEL =
+  "Bar chart of study permit shares by citizenship: India 19.7%, China 12.9%, Nigeria 6.4%, Philippines 4.4%, Ukraine 3.8%, South Korea 2.8%, Vietnam 2.7%, Iran 2.2%, Bangladesh 1.6%, Algeria 1.5%, Morocco 1.3%, Ghana 1.1%, Pakistan 1.0%, Nepal 0.9%, United Arab Emirates 0.05%.";
 
 export function StudyPermitSharesChart({ caption }: { caption?: string }) {
   return (
     <figure className="not-prose my-10">
-      <h4 className="text-center text-2xl font-bold text-ink sm:text-3xl">Study Permit Shares by Citizenship</h4>
+      <h4 className="text-center text-xl leading-snug font-bold text-ink sm:text-3xl">Study Permit Shares by Citizenship</h4>
       <p className="mt-1 text-center text-sm text-slate">Top 15 countries of citizenship, share of total study permits</p>
-      <div className="mt-4 overflow-x-auto" tabIndex={0} aria-label="Bar chart (scroll sideways on small screens)">
+      <svg
+        viewBox={`0 0 360 ${MOBILE_H}`}
+        role="img"
+        aria-label={LABEL}
+        className="mx-auto mt-5 block h-auto w-full max-w-[420px] sm:hidden"
+        dangerouslySetInnerHTML={{ __html: MOBILE_SVG }}
+      />
+      <div className="mt-4 hidden overflow-x-auto sm:block" tabIndex={0} aria-label="Bar chart (scroll sideways on small screens)">
         <svg
           viewBox="0 0 1200 600"
           role="img"
-          aria-label="Bar chart of study permit shares by citizenship: India 19.7%, China 12.9%, Nigeria 6.4%, Philippines 4.4%, Ukraine 3.8%, South Korea 2.8%, Vietnam 2.7%, Iran 2.2%, Bangladesh 1.6%, Algeria 1.5%, Morocco 1.3%, Ghana 1.1%, Pakistan 1.0%, Nepal 0.9%, United Arab Emirates 0.05%."
+          aria-label={LABEL}
           className="block h-auto w-full min-w-[760px]"
           dangerouslySetInnerHTML={{ __html: SVG }}
         />

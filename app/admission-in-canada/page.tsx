@@ -34,8 +34,8 @@ const IRCC = "https://www.canada.ca/en/immigration-refugees-citizenship/services
 
 function InfoCard({ icon: Icon, title, children }: { icon: typeof Info; title: string; children: ReactNode }) {
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-6">
-      <Icon aria-hidden="true" className="size-8 text-primary-600" strokeWidth={1.75} />
+    <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-5 sm:p-6">
+      <Icon aria-hidden="true" className="size-7 text-primary-600 sm:size-8" strokeWidth={1.75} />
       <h4 className="mt-3 text-lg font-bold text-ink">{title}</h4>
       <div className="mt-2 leading-relaxed text-ink/80">{children}</div>
     </div>
@@ -44,7 +44,7 @@ function InfoCard({ icon: Icon, title, children }: { icon: typeof Info; title: s
 
 function Section({ id, title, children, grey }: { id: string; title: string; children: ReactNode; grey?: boolean }) {
   return (
-    <section aria-labelledby={id} className={grey ? "bg-mist py-16 sm:py-20" : "py-16 sm:py-20"}>
+    <section aria-labelledby={id} className={grey ? "bg-mist py-12 sm:py-20" : "py-12 sm:py-20"}>
       <Container className="max-w-5xl">
         <SectionHeading id={id} title={title} underline />
         <div className="prose-guide">{children}</div>
@@ -227,7 +227,7 @@ export default function AdmissionInCanadaPage() {
         </p>
 
         <h3 id="working">Working While You Study</h3>
-        <div className="not-prose mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
           <InfoCard icon={Building2} title="On campus">
             Eligible students can <Ext href={`${IRCC}/study-canada/work/work-on-campus.html`}>work on campus</Ext> without a separate work
             permit or an IRCC hourly cap.
@@ -245,7 +245,7 @@ export default function AdmissionInCanadaPage() {
             you studied full time in earlier semesters and meet the other requirements.
           </InfoCard>
         </div>
-        <p className="not-prose mt-6 flex gap-3 rounded-xl border-l-4 border-primary-600 bg-white p-4 text-ink">
+        <p className="not-prose mt-6 flex gap-3 rounded-xl border-l-4 border-primary-600 bg-white p-4 text-[0.95rem] leading-relaxed text-ink sm:text-base">
           <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
           <span>
             <strong>Note:</strong> Before accepting an offer, confirm your school is a{" "}
@@ -300,8 +300,8 @@ export default function AdmissionInCanadaPage() {
         <h3>Prepare Your Study Permit Application</h3>
         <ol className="not-prose mt-6 space-y-4">
           {steps.map((s, i) => (
-            <li key={s.title} className="flex gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
-              <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-600 font-bold text-white">
+            <li key={s.title} className="flex gap-3 rounded-2xl border border-line bg-white p-4 sm:gap-4 sm:p-6">
+              <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-bold text-white sm:size-10 sm:text-base">
                 {i + 1}
               </span>
               <div className="prose-guide [&_a]:text-primary-700">
@@ -344,7 +344,7 @@ export default function AdmissionInCanadaPage() {
           that IRCC provides. The reasons will help you decide whether to submit a new application with evidence that addresses the
           concerns or seek legal advice about the decision.
         </p>
-        <div className="not-prose mt-8 grid gap-5 md:grid-cols-3">
+        <div className="not-prose mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
           <InfoCard icon={Send} title="Reapplying">
             If you have new or clearer information, address the specific reasons for refusal in your new application.
           </InfoCard>
@@ -372,7 +372,7 @@ export default function AdmissionInCanadaPage() {
           <details className="group rounded-2xl border border-line bg-white p-5 sm:p-6">
             <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
               <FileCheck2 aria-hidden="true" className="size-6 text-primary-600" />
-              <h2 id="sources" className="text-2xl font-bold text-ink">
+              <h2 id="sources" className="text-xl font-bold text-ink sm:text-2xl">
                 Sources
               </h2>
               <span className="ml-auto text-sm font-semibold text-primary-700 group-open:hidden">Show all {sources.length}</span>

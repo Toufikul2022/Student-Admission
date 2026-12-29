@@ -97,6 +97,7 @@ export function UniversitiesTable({ note }: { note?: string }) {
   return (
     <DataTable
       title="Canada’s top universities by international enrolment"
+      mobile="fit"
       headers={["University", "Province", "Enrolments"]}
       note={note}
       rows={UNIVERSITIES.map(([name, prov, n, code, bold]) => ({
@@ -113,6 +114,7 @@ export function FieldsTable({ note }: { note?: string }) {
   return (
     <DataTable
       title="International graduates by field"
+      mobile="fit"
       headers={["Field of study", "Men", "Women"]}
       note={note}
       rows={FIELDS.map(([name, men, women, color, b]) => ({
@@ -149,6 +151,7 @@ export function CitizenshipTable({ note }: { note?: string }) {
   return (
     <DataTable
       title="Study permit holders by citizenship"
+      mobile="fit"
       headers={["Country of citizenship", "Study permit holders"]}
       note={note}
       rows={CITIZENSHIP.map(([name, n], i) => ({
