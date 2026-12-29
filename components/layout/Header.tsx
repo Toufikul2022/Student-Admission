@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
 import { Logo } from "./Logo";
+
+type NavItem = { label: string; href: string; children?: readonly { label: string; href: string }[] };
+const NAV: readonly NavItem[] = siteConfig.nav;
 
 function matches(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -17,21 +20,40 @@ function matches(pathname: string, href: string) {
 function isActive(pathname: string, href: string) {
   return (
     matches(pathname, href) &&
-    !siteConfig.nav.some((n) => n.href.length > href.length && matches(pathname, n.href))
+    !NAV.some((n) => n.href.length > href.length && matches(pathname, n.href))
   );
 }
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Desktop dropdown opened by click/tap (hover and keyboard focus also open it via CSS)
+  const [subOpen, setSubOpen] = useState<string | null>(null);
 
   // Close the mobile menu on Escape
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setSubOpen(null);
+        // Let keyboard users close a dropdown that is open because it has focus
+        const el = document.activeElement as HTMLElement | null;
+        if (el?.closest("[data-dropdown]")) el.blur();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, []);
+
+  // Close the desktop dropdown when clicking anywhere outside it
+  useEffect(() => {
+    if (!subOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.("[data-dropdown]")) setSubOpen(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [subOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
@@ -40,20 +62,71 @@ export function Header() {
 
         <nav aria-label="Main" className="ml-6 hidden xl:block 2xl:ml-10">
           <ul className="flex items-center gap-0.5 2xl:gap-1">
-            {siteConfig.nav.map((item) => {
+            {NAV.map((item) => {
               const active = isActive(pathname, item.href);
+              const linkClass = cn(
+                "relative rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors 2xl:px-4",
+                active ? "text-primary-700 underline decoration-2 underline-offset-8" : "text-ink hover:text-primary-700",
+              );
+              if (!item.children?.length) {
+                return (
+                  <li key={item.href}>
+                    <Link href={item.href} aria-current={active ? "page" : undefined} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              }
+              const isOpen = subOpen === item.href;
+              const menuId = `submenu-${item.href.replace(/\W+/g, "")}`;
               return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors 2xl:px-4",
-                      active ? "text-primary-700 underline decoration-2 underline-offset-8" : "text-ink hover:text-primary-700",
-                    )}
-                  >
+                <li key={item.href} data-dropdown className="group relative flex items-center">
+                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(linkClass, "pr-1 2xl:pr-1")}>
                     {item.label}
                   </Link>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={menuId}
+                    onClick={(e) => {
+                      if (isOpen) {
+                        setSubOpen(null);
+                        e.currentTarget.blur(); // otherwise focus keeps the menu open
+                      } else setSubOpen(item.href);
+                    }}
+                    className="mr-1 rounded-full p-1 text-ink transition-colors hover:bg-mist hover:text-primary-700"
+                  >
+                    <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform group-hover:rotate-180", isOpen && "rotate-180")} />
+                    <span className="sr-only">{`${item.label} submenu`}</span>
+                  </button>
+                  {/* pt-3 bridges the gap so the menu stays open while the pointer moves down */}
+                  <div
+                    className={cn(
+                      "absolute top-full left-0 z-50 pt-3",
+                      isOpen ? "block" : "hidden group-focus-within:block group-hover:block",
+                    )}
+                  >
+                    <ul id={menuId} className="min-w-64 rounded-2xl border border-line bg-white p-2 shadow-card-hover">
+                      {item.children.map((c) => {
+                        const cActive = pathname === c.href;
+                        return (
+                          <li key={c.href}>
+                            <Link
+                              href={c.href}
+                              onClick={() => setSubOpen(null)}
+                              aria-current={cActive ? "page" : undefined}
+                              className={cn(
+                                "block rounded-xl px-4 py-3 text-[0.95rem] font-medium whitespace-nowrap",
+                                cActive ? "bg-primary-50 text-primary-700" : "text-ink hover:bg-mist hover:text-primary-700",
+                              )}
+                            >
+                              {c.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 </li>
               );
             })}
@@ -84,8 +157,8 @@ export function Header() {
         className="border-t border-line bg-white xl:hidden"
       >
         <ul className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
-          {siteConfig.nav.map((item) => {
-            const active = isActive(pathname, item.href);
+          {NAV.map((item) => {
+            const active = isActive(pathname, item.href) && !item.children?.some((c) => c.href === pathname);
             return (
               <li key={item.href}>
                 <Link
@@ -99,6 +172,28 @@ export function Header() {
                 >
                   {item.label}
                 </Link>
+                {item.children?.length ? (
+                  <ul className="mb-1 ml-4 border-l-2 border-line pl-2">
+                    {item.children.map((c) => {
+                      const cActive = pathname === c.href;
+                      return (
+                        <li key={c.href}>
+                          <Link
+                            href={c.href}
+                            onClick={() => setOpen(false)}
+                            aria-current={cActive ? "page" : undefined}
+                            className={cn(
+                              "block rounded-xl px-4 py-2.5 text-[0.95rem] font-medium",
+                              cActive ? "bg-primary-50 text-primary-700" : "text-slate hover:bg-mist hover:text-ink",
+                            )}
+                          >
+                            {c.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
               </li>
             );
           })}

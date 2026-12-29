@@ -39,7 +39,11 @@ export const siteConfig = {
 
   nav: [
     { label: "Home", href: "/" },
-    { label: "Admission in Canada", href: "/admission-in-canada" },
+    {
+      label: "Admission in Canada",
+      href: "/admission-in-canada",
+      children: [{ label: "Study Permit Application Guide", href: "/admission-in-canada/study-permit-guide" }],
+    },
     { label: "PR Targeted Study Program", href: "/pr-targeted-study-program" },
     { label: "Best Province for Student PR", href: "/best-province-for-student-pr" },
     { label: "Our Team", href: "/our-team" },
