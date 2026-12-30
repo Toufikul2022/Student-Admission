@@ -376,3 +376,5 @@ html:has(.team-dialog[open]) { overflow: hidden; }
 @media (min-width: 1024px) {
   .team-portrait { mask-image: linear-gradient(to right, transparent 4%, #000 34%, #000 80%, transparent); }
 }
+/* Province explorer: each panel eases in when it is chosen */
+.province-panel:not([hidden]) { animation: team-dialog 260ms ease-out; }

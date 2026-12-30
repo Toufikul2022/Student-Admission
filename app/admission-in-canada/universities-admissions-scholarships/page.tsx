@@ -70,25 +70,43 @@ function ReadMore({ id, label, className = "", children }: { id: string; label: 
   );
 }
 
-const INTAKE_STYLE = ["bg-primary-600 text-white", "bg-black text-white", "bg-cloud text-black"];
+const INTAKE_STYLE = ["bg-primary-600 text-white", "bg-black text-white", "bg-white text-black"];
+const INTAKE_MONTHS = ["Sep Oct Nov Dec", "Jan Feb Mar Apr", "May Jun Jul Aug"];
+/** Tile map of Canada: [column, row] in an 8 × 3 grid */
+const MAP: Record<string, { code: string; at: [number, number] }> = {
+  "british-columbia": { code: "BC", at: [1, 2] },
+  alberta: { code: "AB", at: [2, 2] },
+  saskatchewan: { code: "SK", at: [3, 2] },
+  manitoba: { code: "MB", at: [4, 2] },
+  ontario: { code: "ON", at: [5, 2] },
+  quebec: { code: "QC", at: [6, 2] },
+  "new-brunswick": { code: "NB", at: [7, 2] },
+  "prince-edward-island": { code: "PE", at: [8, 2] },
+  "nova-scotia": { code: "NS", at: [8, 3] },
+  "newfoundland-and-labrador": { code: "NL", at: [8, 1] },
+};
+
+/** End of the world-rank scale beside the table */
+const SCALE_END = 250;
+
 const WHY_ICONS = [BadgeCheck, FlaskConical, BriefcaseBusiness, CalendarClock, Users];
 
-function Requirements({ id, title, items }: { id: string; title: string; items: g.Item[] }) {
+function Requirements({ id, title, items, red = false }: { id: string; title: string; items: g.Item[]; red?: boolean }) {
   return (
-    <div>
-      <h3 className="text-2xl font-bold sm:text-[2rem]">{title}</h3>
-      <ul className="mt-4 border-t-2 border-primary-600 sm:mt-6">
+    <div className={`rounded-2xl p-5 sm:rounded-[2rem] sm:p-10 ${red ? "bg-primary-700 text-white" : "bg-white text-ink"}`}>
+      <h3 className={`text-[1.75rem] leading-tight font-bold sm:text-4xl ${red ? "" : "text-black"}`}>{title}</h3>
+      <ul className={`mt-3 sm:mt-6 ${red ? "*:border-white/25" : "*:border-line"}`}>
         {items.map((it, i) => (
-          <li key={it.label} className="border-b border-white/20 py-4 last:border-b-0 sm:py-5">
+          <li key={it.label} className="border-t py-3.5 last:pb-0 sm:py-5">
             <PhoneDisclosure
               titleId={`${id}-${i}`}
-              dark
+              dark={red}
               header={
-                <h4 id={`${id}-${i}`} className="font-display text-xl leading-snug font-semibold">
+                <h4 id={`${id}-${i}`} className={`font-display text-xl leading-snug font-semibold ${red ? "" : "text-black"}`}>
                   {it.label}
                 </h4>
               }
-              panelClassName={`mt-2 leading-relaxed text-white/80 [&_strong]:text-white ${LINKS_DARK}`}
+              panelClassName={`mt-1.5 leading-relaxed ${red ? `text-white/90 [&_strong]:text-white ${LINKS_DARK}` : `[&_strong]:text-black ${LINKS}`}`}
             >
               <p>
                 <R text={it.text} amounts />
@@ -101,14 +119,14 @@ function Requirements({ id, title, items }: { id: string; title: string; items: 
   );
 }
 
-function UniversityCard({ u }: { u: g.University }) {
+function UniversityCard({ u, wide }: { u: g.University; wide: boolean }) {
   return (
-    <article className="rounded-2xl bg-mist p-5 sm:rounded-3xl sm:p-8">
+    <article className={`rounded-2xl bg-mist p-5 sm:rounded-3xl sm:p-8 ${wide ? "lg:col-span-2" : ""}`}>
       <PhoneDisclosure
         titleId={u.id}
         onGrey
         header={
-          <h4 id={u.id} className="font-display text-[1.4rem] leading-tight font-bold text-black sm:text-[1.75rem]">
+          <h4 id={u.id} className="font-display text-[1.4rem] leading-tight font-bold text-black sm:text-[2rem]">
             {u.name}
           </h4>
         }
@@ -117,7 +135,7 @@ function UniversityCard({ u }: { u: g.University }) {
             <R text={u.about} />
           </p>
         }
-        panelClassName={`mt-4 grid gap-4 border-t border-line pt-4 text-[0.95rem] leading-relaxed text-ink sm:mt-5 sm:pt-5 sm:text-base xl:grid-cols-2 xl:gap-10 [&_strong]:text-black ${LINKS}`}
+        panelClassName={`mt-4 grid gap-4 border-t border-line pt-4 text-[0.95rem] leading-relaxed text-ink sm:mt-5 sm:pt-5 sm:text-base [&_strong]:text-black ${wide ? "lg:grid-cols-2 lg:gap-12" : ""} ${LINKS}`}
       >
         <div>
           <h5 className="font-semibold text-primary-700">Programs to explore</h5>
@@ -140,13 +158,15 @@ function ProvincePanel({ p }: { p: g.Province }) {
   const [first, ...rest] = p.intro;
   return (
     <>
-      <h3 className="text-[2rem] leading-none font-bold text-black sm:text-5xl">{p.name}</h3>
-      <p className="mt-4 max-w-[70ch] leading-relaxed text-ink sm:mt-6 sm:text-lg">
-        <R text={first} />
-      </p>
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-16">
+        <h3 className="text-[2.4rem] leading-[0.95] font-bold tracking-[-0.02em] text-balance text-primary-600 sm:text-7xl lg:text-[5.5rem]">{p.name}</h3>
+        <p className="max-w-[66ch] leading-relaxed text-ink sm:text-lg">
+          <R text={first} />
+        </p>
+      </div>
       {rest.length > 0 && (
-        <div className="mt-4">
-          <ReadMore id={`more-${p.id}`} label={`Read more about ${p.name}`} className="max-w-[74ch] space-y-4 text-slate">
+        <div className="mt-4 sm:mt-10">
+          <ReadMore id={`more-${p.id}`} label={`Read more about ${p.name}`} className="grid gap-4 text-slate sm:gap-6 lg:grid-cols-3 lg:gap-10">
             {rest.map((t, i) => (
               <p key={i}>
                 <R text={t} />
@@ -155,10 +175,13 @@ function ProvincePanel({ p }: { p: g.Province }) {
           </ReadMore>
         </div>
       )}
-      <div className="mt-7 space-y-3 sm:mt-10 sm:space-y-5">
-        {p.universities.map((u) => (
-          <UniversityCard key={u.id} u={u} />
+      <div className="mt-6 grid gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-2">
+        {p.universities.map((u, i) => (
+          // An odd last card takes the full row
+          <UniversityCard key={u.id} u={u} wide={i === p.universities.length - 1 && i % 2 === 0} />
         ))}
+      </div>
+      <div className="mt-3 space-y-3 empty:hidden sm:mt-5">
         {p.outro.map((t, i) => (
           <Note key={i}>
             <R text={t} />
@@ -171,6 +194,7 @@ function ProvincePanel({ p }: { p: g.Province }) {
 
 export default function UniversitiesGuidePage() {
   const [lead, ...intro] = g.introText;
+  const [leadFirst, leadRest] = String(lead[0]).split(/(?<=\.) /, 2);
   const [intakeLead, prepLead, ...prep] = g.intakesText;
   const [planLead, planHelp, planCompare, planCta] = g.planText;
   return (
@@ -191,9 +215,10 @@ export default function UniversitiesGuidePage() {
       {/* Introduction */}
       <section id="introduction" aria-label="Introduction" className={SECTION}>
         <Container>
-          <p className="max-w-5xl font-display text-[1.4rem] leading-snug font-semibold text-pretty text-black sm:text-[2.4rem] sm:leading-[1.2]">
-            <R text={lead} />
+          <p className="max-w-6xl font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.015em] text-balance text-black sm:text-6xl sm:leading-[1.04]">
+            {leadFirst}
           </p>
+          <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-pretty text-ink sm:mt-8 sm:text-[1.35rem] sm:leading-[1.55]">{leadRest}</p>
           <div className="mt-6 border-black sm:mt-12 sm:border-t-2 sm:pt-8">
             <ReadMore
               id="more-intro"
@@ -221,17 +246,25 @@ export default function UniversitiesGuidePage() {
               <R text={intakeLead} />
             </p>
           </div>
-          <dl className="mt-8 grid gap-3 sm:mt-12 md:grid-cols-3 md:gap-0 md:overflow-hidden md:rounded-3xl">
+          <dl className="mt-8 grid gap-2.5 sm:mt-12 md:grid-cols-3 md:gap-0 md:overflow-hidden md:rounded-[2rem]">
             {g.intakes.map(([name, term, note], i) => (
-              <div key={name} className={`flex flex-col rounded-2xl p-5 md:rounded-none md:p-8 ${INTAKE_STYLE[i]}`}>
-                <dt className="flex items-baseline justify-between gap-3 md:block">
-                  <span className="font-display text-3xl font-bold sm:text-5xl">{name}</span>
-                  <span className="font-semibold md:mt-3 md:block md:text-lg">
+              <div key={name} className={`flex flex-col overflow-hidden rounded-2xl md:rounded-none ${INTAKE_STYLE[i]}`}>
+                <dt className="flex items-baseline justify-between gap-3 px-5 pt-5 md:block md:px-8 md:pt-9">
+                  <span className="font-display text-4xl leading-none font-bold md:text-6xl lg:text-7xl">{name}</span>
+                  <span className="font-semibold md:mt-4 md:block md:text-lg">
                     <span className="sr-only">Academic term: </span>
                     {term}
                   </span>
                 </dt>
-                <dd className="mt-3 leading-relaxed md:mt-10">{note}</dd>
+                <dd className="mt-2.5 px-5 pb-5 leading-relaxed md:mt-3 md:min-h-32 md:px-8 md:pb-8">{note}</dd>
+                {/* The months this term covers; side by side the three blocks read as one academic year */}
+                <div aria-hidden="true" className={`mt-auto grid grid-cols-4 border-t text-center text-sm font-semibold ${i < 2 ? "border-white/25 *:border-white/25" : "border-line *:border-line"}`}>
+                  {INTAKE_MONTHS[i].split(" ").map((m) => (
+                    <span key={m} className="border-l py-2.5 first:border-l-0 md:py-4">
+                      {m}
+                    </span>
+                  ))}
+                </div>
               </div>
             ))}
           </dl>
@@ -263,12 +296,12 @@ export default function UniversitiesGuidePage() {
                 <R text={g.permitIntroText[0]} />
               </p>
             </div>
-            <div className="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-16">
+            <div className="mt-8 grid gap-3 sm:gap-5 lg:mt-14 lg:grid-cols-2">
               <Requirements id="admission" title="University admission" items={g.admissionItems} />
-              <Requirements id="permit" title="Canadian study permit" items={g.permitItems} />
+              <Requirements id="permit" title="Canadian study permit" items={g.permitItems} red />
             </div>
-            <p className="mt-8 flex gap-3 rounded-2xl bg-white p-5 leading-relaxed text-ink sm:p-7 sm:text-lg lg:mt-12">
-              <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600 sm:mt-1" />
+            <p className="mt-7 flex max-w-[80ch] gap-3 leading-relaxed text-white sm:text-lg lg:mt-12">
+              <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-500 sm:mt-1" />
               <span>
                 <R text={g.permitText[0]} />
               </span>
@@ -279,50 +312,63 @@ export default function UniversitiesGuidePage() {
 
       {/* Top 10 */}
       <section aria-labelledby="top-10" className={SECTION}>
-        <Container className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
+        <Container>
+          <div className="grid gap-5 lg:grid-cols-2 lg:gap-16">
             <h2 id="top-10" className={`${H2} text-black`}>
               Canada’s Top 10 Universities
             </h2>
-            <p className={`mt-5 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink ${LINKS}`}>
+            <p className={`max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink ${LINKS}`}>
               <R text={g.rankingsText[0]} />
             </p>
           </div>
-          <div>
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">The ten highest-ranked Canadian universities in the QS World University Rankings 2027</caption>
-              <thead>
-                <tr className="border-b-2 border-black align-bottom text-sm font-semibold text-slate">
-                  <th scope="col" className="w-12 pb-3 sm:w-24">
-                    <span className="max-sm:sr-only">Canadian rank</span>
-                    <span aria-hidden="true" className="sm:hidden">Rank</span>
-                  </th>
-                  <th scope="col" className="pb-3">University</th>
-                  <th scope="col" className="pb-3 max-sm:sr-only">Province</th>
-                  <th scope="col" className="w-20 pb-3 text-right sm:w-36">QS world rank (2027)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {g.topTen.map(([rank, name, province, qs]) => (
-                  <tr key={rank} className="border-b border-line transition-colors hover:bg-primary-50">
-                    <td className="py-3 font-display text-3xl font-bold text-primary-600 tabular-nums sm:py-4 sm:text-[2.5rem] sm:leading-none">{rank}</td>
-                    <th scope="row" className="py-3 pr-3 font-display text-lg leading-tight font-semibold text-black sm:text-2xl">
+          <table className="mt-7 w-full border-collapse text-left sm:mt-12">
+            <caption className="sr-only">The ten highest-ranked Canadian universities in the QS World University Rankings 2027</caption>
+            <thead>
+              <tr className="border-b-2 border-black align-bottom text-sm font-semibold text-slate">
+                <th scope="col" className="w-12 pb-3 sm:w-28">
+                  <span className="max-sm:sr-only">Canadian rank</span>
+                  <span aria-hidden="true" className="sm:hidden">Rank</span>
+                </th>
+                <th scope="col" className="pb-3">University</th>
+                <th scope="col" className="pb-3 max-sm:sr-only sm:w-44">Province</th>
+                <td aria-hidden="true" className="hidden w-[28%] pr-10 pb-3 lg:table-cell">
+                  <span className="flex justify-between">
+                    <span>1</span>
+                    <span>{SCALE_END}</span>
+                  </span>
+                </td>
+                <th scope="col" className="w-20 pb-3 text-right sm:w-40">QS world rank (2027)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.topTen.map(([rank, name, province, qs]) => {
+                const at = `${(Number(qs.replace("=", "")) / SCALE_END) * 100}%`;
+                return (
+                  <tr key={rank} className="group border-b border-line transition-colors hover:bg-primary-50">
+                    <td className="py-3 font-display text-3xl font-bold text-primary-600 tabular-nums sm:py-4 sm:text-5xl sm:leading-none">{rank}</td>
+                    <th scope="row" className="py-3 pr-3 font-display text-lg leading-tight font-semibold text-black sm:text-[1.75rem]">
                       {name}
                       <span aria-hidden="true" className="mt-0.5 block font-sans text-sm font-normal tracking-normal text-slate sm:hidden">
                         {province}
                       </span>
                     </th>
-                    <td className="py-3 pr-3 text-slate max-sm:sr-only">{province}</td>
-                    <td className="py-3 text-right text-lg font-semibold text-black tabular-nums sm:text-xl">{qs}</td>
+                    <td className="py-3 pr-3 text-slate max-sm:sr-only sm:text-[1.0625rem]">{province}</td>
+                    {/* Where the university sits among the world's top 250 */}
+                    <td aria-hidden="true" className="hidden pr-10 lg:table-cell">
+                      <span className="relative block h-0.5 bg-cloud group-hover:bg-primary-200">
+                        <span className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-600" style={{ left: at }} />
+                      </span>
+                    </td>
+                    <td className="py-3 text-right font-display text-xl font-semibold text-black tabular-nums sm:text-[1.75rem]">{qs}</td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="mt-8">
-              <Note>
-                <R text={g.rankingsText[1]} />
-              </Note>
-            </div>
+                );
+              })}
+            </tbody>
+          </table>
+          <div className="mt-6 sm:mt-10">
+            <Note>
+              <R text={g.rankingsText[1]} />
+            </Note>
           </div>
         </Container>
       </section>
@@ -333,16 +379,16 @@ export default function UniversitiesGuidePage() {
           <h2 id="why" className={`${H2} text-black`}>
             Why Study in Canada?
           </h2>
-          <ul className="mt-7 grid gap-3 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-6 max-sm:gap-2.5">
+          <ul className="mt-5 sm:mt-12 sm:border-t-2 sm:border-black">
             {g.whyItems.map((it, i) => {
               const Icon = WHY_ICONS[i];
               return (
-                <li key={it.label} className={`rounded-2xl bg-white p-4 sm:rounded-3xl sm:p-8 md:last:col-span-2 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
-                  <div className="flex items-center gap-3 sm:block">
-                    <Icon aria-hidden="true" className="size-7 shrink-0 text-primary-600 sm:size-9" strokeWidth={1.5} />
-                    <h3 className="text-[1.3rem] leading-tight font-bold text-black sm:mt-5 sm:text-[1.6rem]">{it.label}</h3>
-                  </div>
-                  <p className="mt-2 leading-relaxed text-ink">
+                <li key={it.label} className="group grid gap-1.5 border-b border-line py-4 sm:py-7 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-8">
+                  <h3 className="flex items-center gap-3 text-[1.35rem] leading-tight font-bold text-black transition-colors group-hover:text-primary-700 sm:gap-6 sm:text-[2.25rem]">
+                    <Icon aria-hidden="true" className="size-7 shrink-0 text-primary-600 sm:size-11" strokeWidth={1.5} />
+                    {it.label}
+                  </h3>
+                  <p className="max-w-[62ch] leading-relaxed text-ink sm:text-[1.0625rem]">
                     <R text={it.text} />
                   </p>
                 </li>
@@ -385,17 +431,21 @@ export default function UniversitiesGuidePage() {
       </section>
 
       {/* Universities by province */}
-      <section aria-labelledby="universities" className="border-t border-line py-12 sm:py-20 lg:py-28">
+      <section aria-labelledby="universities" className="py-10 max-lg:border-t max-lg:border-line sm:py-20 lg:pt-6 lg:pb-28">
         <Container>
-          <div className="mb-6 grid gap-5 sm:mb-14 lg:grid-cols-2 lg:gap-16">
-            <h2 id="universities" className={`${H2} text-black`}>
-              Leading Universities by Province
-            </h2>
-            <p className="max-w-[66ch] text-[1.0625rem] leading-relaxed text-ink">
-              <R text={g.provincesIntroText[0]} />
-            </p>
-          </div>
-          <ProvinceExplorer panels={g.provinces.map((p) => ({ id: p.id, name: p.name, content: <ProvincePanel p={p} /> }))} />
+          <ProvinceExplorer
+            heading={
+              <h2 id="universities" className={`${H2} text-black lg:text-6xl lg:text-white`}>
+                Leading Universities by Province
+              </h2>
+            }
+            description={
+              <p className="mt-4 max-w-[80ch] text-[1.0625rem] leading-relaxed text-ink lg:mt-0 lg:pt-8 lg:text-base lg:leading-relaxed lg:text-white/80">
+                <R text={g.provincesIntroText[0]} />
+              </p>
+            }
+            panels={g.provinces.map((p) => ({ id: p.id, name: p.name, ...MAP[p.id], content: <ProvincePanel p={p} /> }))}
+          />
         </Container>
       </section>
 
