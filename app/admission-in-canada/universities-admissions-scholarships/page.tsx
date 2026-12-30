@@ -13,7 +13,7 @@ import * as g from "@/content/universities-guide";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
-const PATH = "/universities-admissions-scholarships";
+const PATH = "/admission-in-canada/universities-admissions-scholarships";
 const TITLE = "Studying in Canada: Universities, Admissions and Scholarships";
 const DESCRIPTION =
   "Canadian university intakes, admission and study permit requirements, the QS 2027 top 10, scholarships and graduate funding, and leading universities in all ten provinces.";
@@ -169,6 +169,7 @@ export default function UniversitiesGuidePage() {
         alt="Three smiling students with backpacks and Canadian flags on a tree-lined campus path"
         title={TITLE}
         crumbs={[
+          { name: "Admission in Canada", href: "/admission-in-canada" },
           { name: "Universities, Admissions and Scholarships", href: PATH },
         ]}
         cta={{ label: "Explore universities", href: "#universities" }}

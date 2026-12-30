@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/admission-in-canada",
     "/admission-in-canada/study-permit-guide",
-    "/universities-admissions-scholarships",
+    "/admission-in-canada/universities-admissions-scholarships",
     "/pr-targeted-study-program",
     "/best-province-for-student-pr",
     "/our-team",

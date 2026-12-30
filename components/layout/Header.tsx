@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 
-type NavItem = { label: string; href: string; lines?: readonly [string, string]; children?: readonly { label: string; href: string }[] };
+type NavItem = { label: string; href: string; children?: readonly { label: string; href: string }[] };
 const NAV: readonly NavItem[] = siteConfig.nav;
 
 function matches(pathname: string, href: string) {
@@ -60,26 +60,19 @@ export function Header() {
       <div className="flex h-16 w-full items-center gap-2 px-3 sm:gap-4 sm:px-4 sm:px-6 lg:h-[5.5rem] lg:px-8">
         <Logo />
 
-        <nav aria-label="Main" className="ml-3 hidden xl:block min-[1440px]:ml-6 2xl:ml-10">
+        <nav aria-label="Main" className="ml-6 hidden xl:block 2xl:ml-10">
           <ul className="flex items-center gap-0.5 2xl:gap-1">
             {NAV.map((item) => {
               const active = isActive(pathname, item.href);
               const linkClass = cn(
-                "relative block px-2 py-2 text-[0.9rem] leading-[1.25] font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 min-[1440px]:px-3 min-[1440px]:text-[0.95rem] min-[1440px]:after:inset-x-3",
-                active ? "text-primary-700 after:bg-primary-700" : "text-ink hover:text-primary-700",
+                "relative rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors 2xl:px-4",
+                active ? "text-primary-700 underline decoration-2 underline-offset-8" : "text-ink hover:text-primary-700",
               );
               if (!item.children?.length) {
                 return (
                   <li key={item.href}>
                     <Link href={item.href} aria-current={active ? "page" : undefined} className={linkClass}>
-                      {item.lines ? (
-                        <>
-                          <span className="block min-[1800px]:inline">{item.lines[0]}</span>{" "}
-                          <span className="block min-[1800px]:inline">{item.lines[1]}</span>
-                        </>
-                      ) : (
-                        item.label
-                      )}
+                      {item.label}
                     </Link>
                   </li>
                 );
@@ -88,7 +81,7 @@ export function Header() {
               const menuId = `submenu-${item.href.replace(/\W+/g, "")}`;
               return (
                 <li key={item.href} data-dropdown className="group relative flex items-center">
-                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(linkClass, "pr-1 after:right-1 min-[1440px]:pr-1 min-[1440px]:after:right-1")}>
+                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(linkClass, "pr-1 2xl:pr-1")}>
                     {item.label}
                   </Link>
                   <button
@@ -141,7 +134,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/contact" className={buttonClasses("accent", "sm", "px-3 sm:h-11 sm:px-6 sm:text-base xl:max-[1439px]:px-4 xl:max-[1439px]:text-[0.95rem]")}>
+          <Link href="/contact" className={buttonClasses("accent", "sm", "px-3 sm:h-11 sm:px-6 sm:text-base")}>
             Contact Us
           </Link>
           <button

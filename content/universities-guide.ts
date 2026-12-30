@@ -1,5 +1,5 @@
 /**
- * Content of /universities-admissions-scholarships, generated from the document
+ * Content of /admission-in-canada/universities-admissions-scholarships, generated from the document
  * "Studying in Canada: Universities, Admissions and Scholarships".
  * Rich text = an array of plain strings and [link text, url] pairs.
  */
