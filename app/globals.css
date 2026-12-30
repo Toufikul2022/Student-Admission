@@ -356,3 +356,11 @@ h3 {
 @keyframes route-marker {
   from { background-color: #fff; color: var(--color-primary-700); }
 }
+
+/* Panel opened by a tap on phones (components/ui/PhoneDisclosure.tsx) */
+@media (max-width: 639.98px) {
+  .phone-panel { animation: phone-panel 220ms ease-out; }
+}
+@keyframes phone-panel {
+  from { opacity: 0; transform: translateY(-6px); }
+}

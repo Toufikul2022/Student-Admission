@@ -19,6 +19,7 @@ import { Container } from "@/components/ui/Container";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqSchema } from "@/lib/schema";
+import { PhoneDisclosure } from "@/components/ui/PhoneDisclosure";
 import { EmailCard } from "@/components/ui/EmailCard";
 import { JourneyNav } from "./JourneyNav";
 import { MapleLeaf } from "./MapleLeaf";
@@ -305,13 +306,13 @@ export function HomeJourney() {
           <JourneyNav steps={journeyTitles} />
         </div>
 
-        <ol className="relative mt-10 lg:mt-0">
+        <ol className="relative mt-8 lg:mt-0">
           {journey.map((step, i) => {
             const n = String(i + 1).padStart(2, "0");
             // The last stage is the destination, so it is the one filled card
             const goal = i === journey.length - 1;
             return (
-              <li key={step.title} id={`step-${i + 1}`} className="relative scroll-mt-24 pb-4 last:pb-0 sm:pb-6 sm:pl-20">
+              <li key={step.title} id={`step-${i + 1}`} className="relative scroll-mt-24 pb-3 last:pb-0 sm:pb-6 sm:pl-20">
                 {/* the route: runs from this marker to the next, and stops at the last one */}
                 {!goal && (
                   <span aria-hidden="true" className="absolute top-6 -bottom-6 left-[1.375rem] hidden w-1 bg-line sm:block">
@@ -328,22 +329,27 @@ export function HomeJourney() {
                   className={`reveal relative overflow-hidden rounded-2xl p-5 sm:rounded-3xl sm:p-8 ${goal ? "bg-primary-700 text-white" : "bg-white shadow-card"}`}
                 >
                   {goal && <MapleLeaf className="absolute -right-16 -bottom-20 w-72 rotate-12 text-primary-800/60" />}
-                  <h3 className={`relative flex items-start gap-3 text-[1.4rem] leading-tight font-bold sm:text-[1.75rem] ${goal ? "text-white" : "text-black"}`}>
-                    <span aria-hidden="true" className={`sm:hidden ${goal ? "text-white/70" : "text-primary-600"}`}>
-                      {n}
-                    </span>
-                    <span>
-                      <span className="sr-only">Step {n}: </span>
-                      {step.title}
-                    </span>
-                  </h3>
-                  <div
-                    className={`relative mt-3 max-w-[66ch] space-y-3.5 leading-relaxed sm:mt-4 sm:text-[1.0625rem] ${goal ? "text-white/90 [&_strong]:text-white" : "text-ink [&_strong]:text-black"}`}
+                  <PhoneDisclosure
+                    titleId={`step-${i + 1}-title`}
+                    defaultOpen={i === 0}
+                    dark={goal}
+                    header={
+                      <h3 id={`step-${i + 1}-title`} className={`relative flex items-start gap-3 text-[1.4rem] leading-tight font-bold sm:text-[1.75rem] ${goal ? "text-white" : "text-black"}`}>
+                        <span aria-hidden="true" className={`sm:hidden ${goal ? "text-white/70" : "text-primary-600"}`}>
+                          {n}
+                        </span>
+                        <span>
+                          <span className="sr-only">Step {n}: </span>
+                          {step.title}
+                        </span>
+                      </h3>
+                    }
+                    panelClassName={`relative mt-4 max-w-[66ch] space-y-3.5 leading-relaxed sm:mt-4 sm:text-[1.0625rem] ${goal ? "text-white/90 [&_strong]:text-white" : "text-ink [&_strong]:text-black"}`}
                   >
                     {step.body.map((p, j) => (
                       <p key={j}>{p}</p>
                     ))}
-                  </div>
+                  </PhoneDisclosure>
                 </div>
               </li>
             );
@@ -359,9 +365,9 @@ const SCALE_YEARS = 5;
 /** Program length drawn on a shared 0–5 year scale, so the cards can be compared at a glance. */
 function LengthScale({ label, min, max }: { label: string; min: number; max: number }) {
   return (
-    <div className="mt-auto pt-6">
-      <p className="font-display text-[1.75rem] leading-none font-bold text-primary-700">{label}</p>
-      <div aria-hidden="true" className="mt-3 grid grid-cols-5 gap-1">
+    <div className="pt-4 sm:order-2 sm:mt-auto sm:pt-6">
+      <p className="font-display text-xl leading-none font-bold text-primary-700 sm:text-[1.75rem]">{label}</p>
+      <div aria-hidden="true" className="mt-2 grid grid-cols-5 sm:mt-3 gap-1">
         {Array.from({ length: SCALE_YEARS }, (_, y) => (
           <span key={y} className={`h-2 first:rounded-l-full last:rounded-r-full ${y < min ? "bg-primary-600" : y < max ? "bg-primary-200" : "bg-cloud"}`} />
         ))}
@@ -387,18 +393,28 @@ export function HomeInstitutions() {
             <p className="font-semibold text-black">International students can choose from the following academic qualifications:</p>
           </div>
         </div>
-        <ul className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {qualifications.map((q) => (
+        <ul className="mt-6 grid gap-3 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {qualifications.map((q, i) => (
             <li
               key={q.title}
               className="reveal group flex flex-col rounded-2xl bg-mist p-5 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-card-hover sm:rounded-3xl sm:p-8"
             >
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="text-2xl leading-tight font-bold text-black sm:text-[1.75rem]">{q.title}</h3>
-                <q.icon aria-hidden="true" className="size-9 shrink-0 self-start text-primary-600" strokeWidth={1.5} />
-              </div>
-              <p className="mt-4 leading-relaxed text-slate">{q.body}</p>
-              {q.length && <LengthScale label={q.length} min={q.years![0]} max={q.years![1]} />}
+              <PhoneDisclosure
+                titleId={`qualification-${i + 1}`}
+                header={
+                  <div className="flex items-center gap-3 sm:justify-between sm:gap-4">
+                    <h3 id={`qualification-${i + 1}`} className="text-[1.4rem] leading-tight font-bold text-black sm:text-[1.75rem]">
+                      {q.title}
+                    </h3>
+                    <q.icon aria-hidden="true" className="size-7 shrink-0 text-primary-600 max-sm:order-first sm:size-9 sm:self-start" strokeWidth={1.5} />
+                  </div>
+                }
+                // Phones: length sits under the title and stays visible; larger screens: at the foot of the card
+                summary={q.length && <LengthScale label={q.length} min={q.years![0]} max={q.years![1]} />}
+                panelClassName="mt-4 leading-relaxed text-slate sm:order-1"
+              >
+                <p>{q.body}</p>
+              </PhoneDisclosure>
             </li>
           ))}
         </ul>
@@ -416,7 +432,7 @@ export function HomeInstitutions() {
               prospects after graduation.
             </p>
           </div>
-          <div className="relative isolate flex items-end overflow-hidden bg-primary-600 p-5 pt-16 text-white sm:p-10 sm:pt-24 lg:p-12">
+          <div className="relative isolate flex items-end overflow-hidden bg-primary-600 p-5 pt-10 text-white sm:p-10 sm:pt-24 lg:p-12">
             <MapleLeaf className="absolute -top-24 -right-20 -z-10 w-96 rotate-12 text-primary-700" />
             <p className="font-display text-[1.6rem] leading-[1.2] font-bold text-pretty sm:text-[2.1rem]">
               Choosing the right educational institution should not be based solely on its reputation or ranking, but also on the relevance of its
@@ -479,14 +495,21 @@ export function HomeStudyPermit() {
             </div>
           </div>
         </div>
-        <div className="mt-12 border-t border-white/20 lg:mt-20">
-          {blocks.map((b) => (
-            <div key={b.title} className="group grid gap-3 border-b border-white/20 py-7 last:border-b-0 last:pb-0 sm:py-10 lg:grid-cols-2 lg:gap-16">
-              <h3 className="flex items-start gap-4 text-[1.4rem] leading-tight font-bold sm:text-[1.75rem]">
-                <b.icon aria-hidden="true" className="mt-0.5 size-7 shrink-0 text-primary-500" strokeWidth={1.75} />
-                <span className="lg:max-w-[22ch]">{b.title}</span>
-              </h3>
-              <p className="max-w-[66ch] leading-relaxed text-white/80 sm:text-[1.0625rem]">{b.body}</p>
+        <div className="mt-8 border-t border-white/20 sm:mt-12 lg:mt-20">
+          {blocks.map((b, i) => (
+            <div key={b.title} className="group grid gap-3 border-b border-white/20 py-5 last:border-b-0 last:pb-0 sm:py-10 lg:grid-cols-2 lg:gap-16">
+              <PhoneDisclosure
+                titleId={`document-${i + 1}`}
+                dark
+                header={
+                  <h3 id={`document-${i + 1}`} className="flex items-start gap-3 text-[1.3rem] leading-tight font-bold sm:gap-4 sm:text-[1.75rem]">
+                    <b.icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary-500 sm:size-7" strokeWidth={1.75} />
+                    <span className="lg:max-w-[22ch]">{b.title}</span>
+                  </h3>
+                }
+              >
+                <p className="max-w-[66ch] leading-relaxed text-white/80 sm:text-[1.0625rem]">{b.body}</p>
+              </PhoneDisclosure>
             </div>
           ))}
         </div>
