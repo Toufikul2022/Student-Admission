@@ -21,7 +21,7 @@ const DESCRIPTION =
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, type: "article" });
 
 const H2 = "text-[2rem] leading-[1.08] font-bold tracking-[-0.015em] text-balance sm:text-5xl";
-const SECTION = "py-12 sm:py-20 lg:py-28";
+const SECTION = "py-10 sm:py-20 lg:py-28";
 
 /** Rich text from the content file. Dollar amounts are set in bold so they can be scanned. */
 function R({ text, amounts = false }: { text: g.Rich; amounts?: boolean }) {
@@ -43,10 +43,30 @@ const LINKS_DARK = "[&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:u
 
 function Note({ children }: { children: ReactNode }) {
   return (
-    <p className={`flex gap-3 rounded-2xl bg-primary-50 p-5 leading-relaxed text-ink sm:p-6 sm:text-[1.0625rem] ${LINKS}`}>
+    <p className={`flex gap-3 rounded-2xl bg-primary-50 p-4 leading-relaxed text-ink sm:p-6 sm:text-[1.0625rem] ${LINKS}`}>
       <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
       <span>{children}</span>
     </p>
+  );
+}
+
+/** Phones: supporting paragraphs open on tap. Larger screens: always shown, no button. */
+function ReadMore({ id, label, className = "", children }: { id: string; label: string; className?: string; children: ReactNode }) {
+  return (
+    <div className="max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-white max-sm:p-5">
+      <PhoneDisclosure
+        titleId={id}
+        headerClassName="sm:hidden"
+        header={
+          <p id={id} className="font-semibold text-black">
+            {label}
+          </p>
+        }
+        panelClassName={`leading-relaxed max-sm:mt-4 ${className}`}
+      >
+        {children}
+      </PhoneDisclosure>
+    </div>
   );
 }
 
@@ -86,6 +106,7 @@ function UniversityCard({ u }: { u: g.University }) {
     <article className="rounded-2xl bg-mist p-5 sm:rounded-3xl sm:p-8">
       <PhoneDisclosure
         titleId={u.id}
+        onGrey
         header={
           <h4 id={u.id} className="font-display text-[1.4rem] leading-tight font-bold text-black sm:text-[1.75rem]">
             {u.name}
@@ -124,23 +145,14 @@ function ProvincePanel({ p }: { p: g.Province }) {
         <R text={first} />
       </p>
       {rest.length > 0 && (
-        <div className="mt-4 max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:p-5">
-          <PhoneDisclosure
-            titleId={`more-${p.id}`}
-            headerClassName="sm:hidden"
-            header={
-              <p id={`more-${p.id}`} className="font-semibold text-black">
-                Read more about {p.name}
-              </p>
-            }
-            panelClassName="space-y-4 max-w-[74ch] leading-relaxed text-slate max-sm:mt-4"
-          >
+        <div className="mt-4">
+          <ReadMore id={`more-${p.id}`} label={`Read more about ${p.name}`} className="max-w-[74ch] space-y-4 text-slate">
             {rest.map((t, i) => (
               <p key={i}>
                 <R text={t} />
               </p>
             ))}
-          </PhoneDisclosure>
+          </ReadMore>
         </div>
       )}
       <div className="mt-7 space-y-3 sm:mt-10 sm:space-y-5">
@@ -179,15 +191,21 @@ export default function UniversitiesGuidePage() {
       {/* Introduction */}
       <section id="introduction" aria-label="Introduction" className={SECTION}>
         <Container>
-          <p className="max-w-5xl font-display text-[1.6rem] leading-snug font-semibold text-pretty text-black sm:text-[2.4rem] sm:leading-[1.2]">
+          <p className="max-w-5xl font-display text-[1.4rem] leading-snug font-semibold text-pretty text-black sm:text-[2.4rem] sm:leading-[1.2]">
             <R text={lead} />
           </p>
-          <div className="mt-8 gap-16 border-t-2 border-black pt-6 text-[1.0625rem] leading-relaxed text-ink sm:mt-12 sm:pt-8 lg:columns-2 [&>p]:mb-5 [&>p]:break-inside-avoid">
-            {intro.map((t, i) => (
-              <p key={i}>
-                <R text={t} />
-              </p>
-            ))}
+          <div className="mt-6 border-black sm:mt-12 sm:border-t-2 sm:pt-8">
+            <ReadMore
+              id="more-intro"
+              label="Read the full introduction"
+              className="gap-16 text-ink sm:text-[1.0625rem] lg:columns-2 [&>p]:mb-4 [&>p]:break-inside-avoid sm:[&>p]:mb-5 max-sm:[&>p:last-child]:mb-0"
+            >
+              {intro.map((t, i) => (
+                <p key={i}>
+                  <R text={t} />
+                </p>
+              ))}
+            </ReadMore>
           </div>
         </Container>
       </section>
@@ -217,17 +235,17 @@ export default function UniversitiesGuidePage() {
               </div>
             ))}
           </dl>
-          <div className="mt-10 grid gap-6 lg:mt-16 lg:grid-cols-2 lg:gap-16">
-            <p className="font-display text-[1.35rem] leading-snug font-semibold text-pretty text-black sm:text-[1.75rem]">
+          <div className="mt-7 grid gap-5 sm:mt-10 sm:gap-6 lg:mt-16 lg:grid-cols-2 lg:gap-16">
+            <p className="font-display text-xl leading-snug font-semibold text-pretty text-black sm:text-[1.75rem]">
               <R text={prepLead} />
             </p>
-            <div className="space-y-4 text-[1.0625rem] leading-relaxed text-ink">
+            <ReadMore id="more-prep" label="Read more about preparing" className="space-y-4 text-ink sm:text-[1.0625rem]">
               {prep.map((t, i) => (
                 <p key={i}>
                   <R text={t} />
                 </p>
               ))}
-            </div>
+            </ReadMore>
           </div>
         </Container>
       </section>
@@ -315,13 +333,15 @@ export default function UniversitiesGuidePage() {
           <h2 id="why" className={`${H2} text-black`}>
             Why Study in Canada?
           </h2>
-          <ul className="mt-7 grid gap-3 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+          <ul className="mt-7 grid gap-3 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-6 max-sm:gap-2.5">
             {g.whyItems.map((it, i) => {
               const Icon = WHY_ICONS[i];
               return (
-                <li key={it.label} className={`rounded-2xl bg-white p-5 sm:rounded-3xl sm:p-8 md:last:col-span-2 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
-                  <Icon aria-hidden="true" className="size-8 text-primary-600 sm:size-9" strokeWidth={1.5} />
-                  <h3 className="mt-3 text-[1.4rem] leading-tight font-bold text-black sm:mt-5 sm:text-[1.6rem]">{it.label}</h3>
+                <li key={it.label} className={`rounded-2xl bg-white p-4 sm:rounded-3xl sm:p-8 md:last:col-span-2 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
+                  <div className="flex items-center gap-3 sm:block">
+                    <Icon aria-hidden="true" className="size-7 shrink-0 text-primary-600 sm:size-9" strokeWidth={1.5} />
+                    <h3 className="text-[1.3rem] leading-tight font-bold text-black sm:mt-5 sm:text-[1.6rem]">{it.label}</h3>
+                  </div>
                   <p className="mt-2 leading-relaxed text-ink">
                     <R text={it.text} />
                   </p>
@@ -348,9 +368,9 @@ export default function UniversitiesGuidePage() {
           </div>
           <ul className="mt-8 grid border-t-2 border-black sm:mt-12 lg:grid-cols-2 lg:gap-x-16">
             {g.fundingItems.map((it) => (
-              <li key={it.label} className="border-b border-line py-6 sm:py-8">
-                <h3 className="text-[1.4rem] leading-tight font-bold text-balance text-black sm:text-[1.75rem]">{it.label}</h3>
-                <p className={`mt-2 leading-relaxed text-ink sm:mt-3 sm:text-[1.0625rem] [&_strong]:text-primary-700 ${LINKS}`}>
+              <li key={it.label} className="border-b border-line py-4 sm:py-8">
+                <h3 className="text-[1.25rem] leading-tight font-bold text-black sm:text-[1.75rem] sm:text-balance">{it.label}</h3>
+                <p className={`mt-1.5 leading-relaxed text-ink sm:mt-3 sm:text-[1.0625rem] [&_strong]:text-primary-700 ${LINKS}`}>
                   <R text={it.text} amounts />
                 </p>
               </li>
@@ -387,7 +407,7 @@ export default function UniversitiesGuidePage() {
             Plan Your Studies with CanEdu Pathway
           </h2>
           <div className={`mt-6 grid gap-4 text-[1.0625rem] leading-relaxed text-white/90 sm:mt-10 lg:grid-cols-2 lg:gap-16 ${LINKS_DARK}`}>
-            <p className="font-display text-[1.35rem] leading-snug font-semibold text-pretty text-white sm:text-[1.75rem]">
+            <p className="font-display text-xl leading-snug font-semibold text-pretty text-white sm:text-[1.75rem]">
               <R text={planLead} />
             </p>
             <div className="space-y-4">

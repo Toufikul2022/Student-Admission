@@ -16,6 +16,7 @@ export function PhoneDisclosure({
   children,
   defaultOpen = false,
   dark = false,
+  onGrey = false,
   headerClassName,
   panelClassName,
 }: {
@@ -27,6 +28,8 @@ export function PhoneDisclosure({
   children: ReactNode;
   defaultOpen?: boolean;
   dark?: boolean;
+  /** Card is grey: use a white arrow button so it stands out */
+  onGrey?: boolean;
   headerClassName?: string;
   panelClassName?: string;
 }) {
@@ -48,7 +51,7 @@ export function PhoneDisclosure({
             className={cn(
               "-mt-1 -mr-1 flex size-9 items-center justify-center rounded-full transition-[rotate,background-color] duration-200",
               open && "rotate-180",
-              dark ? "bg-white/15 text-white" : "bg-primary-50 text-primary-700",
+              dark ? "bg-white/15 text-white" : onGrey ? "bg-white text-primary-700" : "bg-primary-50 text-primary-700",
             )}
           >
             <ChevronDown aria-hidden="true" className="size-5" />
