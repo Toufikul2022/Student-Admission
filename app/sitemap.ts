@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/admission-in-canada/study-permit-guide",
     "/pr-targeted-study-program",
     "/best-province-for-student-pr",
+    "/our-team",
     "/find-university",
     "/find-university/programs",
     "/contact",

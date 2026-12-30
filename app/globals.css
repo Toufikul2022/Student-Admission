@@ -364,3 +364,6 @@ h3 {
 @keyframes phone-panel {
   from { opacity: 0; transform: translateY(-6px); }
 }
+
+/* Team profile dialog: keep the page behind it still */
+html:has(.team-dialog[open]) { overflow: hidden; }
