@@ -145,7 +145,11 @@ export function ProvinceExplorer({ heading, description, panels }: { heading: Re
               {p.content}
               <button
                 type="button"
-                onClick={() => select(next.id, true)}
+                onClick={() => {
+                  select(next.id, true);
+                  // This button disappears with its panel: hand keyboard focus to the new province
+                  document.getElementById(`tab-${next.id}`)?.focus({ preventScroll: true });
+                }}
                 className="group mt-4 flex min-h-14 w-full items-center justify-between rounded-2xl bg-black px-5 text-left font-semibold text-white transition-colors hover:bg-primary-600 sm:mt-6 sm:min-h-20 sm:rounded-3xl sm:px-8 sm:text-xl"
               >
                 <span>

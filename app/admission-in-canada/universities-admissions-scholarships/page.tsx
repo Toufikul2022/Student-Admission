@@ -51,14 +51,27 @@ function Note({ children }: { children: ReactNode }) {
 }
 
 /** Phones: supporting paragraphs open on tap. Larger screens: always shown, no button. */
-function ReadMore({ id, label, className = "", children }: { id: string; label: string; className?: string; children: ReactNode }) {
+function ReadMore({
+  id,
+  label,
+  className = "",
+  dark = false,
+  children,
+}: {
+  id: string;
+  label: string;
+  className?: string;
+  dark?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className="max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-white max-sm:p-5">
+    <div className={`max-sm:rounded-2xl max-sm:border max-sm:p-5 ${dark ? "max-sm:border-white/30" : "max-sm:border-line max-sm:bg-white"}`}>
       <PhoneDisclosure
         titleId={id}
+        dark={dark}
         headerClassName="sm:hidden"
         header={
-          <p id={id} className="font-semibold text-black">
+          <p id={id} className={`font-semibold ${dark ? "text-white" : "text-black"}`}>
             {label}
           </p>
         }
@@ -218,7 +231,7 @@ export default function UniversitiesGuidePage() {
           <p className="max-w-6xl font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.015em] text-balance text-black sm:text-6xl sm:leading-[1.04]">
             {leadFirst}
           </p>
-          <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-pretty text-ink sm:mt-8 sm:text-[1.35rem] sm:leading-[1.55]">{leadRest}</p>
+          <p className="mt-4 max-w-[68ch] text-[1.0625rem] leading-relaxed text-pretty text-ink sm:mt-8 sm:text-[1.35rem] sm:leading-[1.55]">{leadRest}</p>
           <div className="mt-6 border-black sm:mt-12 sm:border-t-2 sm:pt-8">
             <ReadMore
               id="more-intro"
@@ -242,7 +255,7 @@ export default function UniversitiesGuidePage() {
             <h2 id="intakes" className={`${H2} text-black`}>
               Academic Intakes in Canada
             </h2>
-            <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink">
+            <p className="max-w-[62ch] leading-relaxed sm:text-[1.0625rem] text-ink">
               <R text={intakeLead} />
             </p>
           </div>
@@ -292,7 +305,7 @@ export default function UniversitiesGuidePage() {
               <h2 id="requirements" className={H2}>
                 Admission and Study Permit Requirements
               </h2>
-              <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-white/80">
+              <p className="max-w-[62ch] leading-relaxed sm:text-[1.0625rem] text-white/80">
                 <R text={g.permitIntroText[0]} />
               </p>
             </div>
@@ -317,7 +330,7 @@ export default function UniversitiesGuidePage() {
             <h2 id="top-10" className={`${H2} text-black`}>
               Canada’s Top 10 Universities
             </h2>
-            <p className={`max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink ${LINKS}`}>
+            <p className={`max-w-[62ch] leading-relaxed sm:text-[1.0625rem] text-ink ${LINKS}`}>
               <R text={g.rankingsText[0]} />
             </p>
           </div>
@@ -344,8 +357,14 @@ export default function UniversitiesGuidePage() {
               {g.topTen.map(([rank, name, province, qs]) => {
                 const at = `${(Number(qs.replace("=", "")) / SCALE_END) * 100}%`;
                 return (
-                  <tr key={rank} className="group border-b border-line transition-colors hover:bg-primary-50">
-                    <td className="py-3 font-display text-3xl font-bold text-primary-600 tabular-nums sm:py-4 sm:text-5xl sm:leading-none">{rank}</td>
+                  <tr key={rank} className="group relative border-b border-line transition-colors hover:bg-primary-50">
+                    <td className="py-3 font-display text-3xl font-bold text-primary-600 tabular-nums sm:py-4 sm:text-5xl sm:leading-none">
+                      {rank}
+                      {/* Phones and tablets: the row line itself is the 1–250 scale */}
+                      <span aria-hidden="true" className="absolute -bottom-px left-0 h-0.5 bg-primary-600 lg:hidden" style={{ width: at }}>
+                        <span className="absolute top-1/2 right-0 size-2.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-600" />
+                      </span>
+                    </td>
                     <th scope="row" className="py-3 pr-3 font-display text-lg leading-tight font-semibold text-black sm:text-[1.75rem]">
                       {name}
                       <span aria-hidden="true" className="mt-0.5 block font-sans text-sm font-normal tracking-normal text-slate sm:hidden">
@@ -374,7 +393,7 @@ export default function UniversitiesGuidePage() {
       </section>
 
       {/* Why Canada */}
-      <section aria-labelledby="why" className={`bg-mist ${SECTION}`}>
+      <section aria-labelledby="why" className={`overflow-x-clip bg-mist ${SECTION}`}>
         <Container>
           <h2 id="why" className={`${H2} text-black`}>
             Why Study in Canada?
@@ -384,13 +403,23 @@ export default function UniversitiesGuidePage() {
               const Icon = WHY_ICONS[i];
               return (
                 <li key={it.label} className="group grid gap-1.5 border-b border-line py-4 sm:py-7 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-8">
-                  <h3 className="flex items-center gap-3 text-[1.35rem] leading-tight font-bold text-black transition-colors group-hover:text-primary-700 sm:gap-6 sm:text-[2.25rem]">
-                    <Icon aria-hidden="true" className="size-7 shrink-0 text-primary-600 sm:size-11" strokeWidth={1.5} />
-                    {it.label}
-                  </h3>
-                  <p className="max-w-[62ch] leading-relaxed text-ink sm:text-[1.0625rem]">
-                    <R text={it.text} />
-                  </p>
+                  <PhoneDisclosure
+                    titleId={`why-${i}`}
+                    onGrey
+                    header={
+                      <h3
+                        id={`why-${i}`}
+                        className="flex items-center gap-3 text-[1.35rem] leading-tight font-bold text-black transition-colors group-hover:text-primary-700 sm:gap-6 sm:text-[2.25rem]"
+                      >
+                        <Icon aria-hidden="true" className="size-7 shrink-0 text-primary-600 sm:size-11" strokeWidth={1.5} />
+                        {it.label}
+                      </h3>
+                    }
+                  >
+                    <p className="max-w-[62ch] leading-relaxed text-ink sm:text-[1.0625rem]">
+                      <R text={it.text} />
+                    </p>
+                  </PhoneDisclosure>
                 </li>
               );
             })}
@@ -408,7 +437,7 @@ export default function UniversitiesGuidePage() {
             <h2 id="scholarships" className={`${H2} text-black`}>
               Scholarships and Graduate Funding
             </h2>
-            <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink">
+            <p className="max-w-[62ch] leading-relaxed sm:text-[1.0625rem] text-ink">
               <R text={g.fundingText[0]} />
             </p>
           </div>
@@ -440,7 +469,7 @@ export default function UniversitiesGuidePage() {
               </h2>
             }
             description={
-              <p className="mt-4 max-w-[80ch] text-[1.0625rem] leading-relaxed text-ink lg:mt-0 lg:pt-8 lg:text-base lg:leading-relaxed lg:text-white/80">
+              <p className="mt-4 max-w-[80ch] leading-relaxed text-ink sm:text-[1.0625rem] lg:mt-0 lg:pt-8 lg:text-base lg:leading-relaxed lg:text-white/80">
                 <R text={g.provincesIntroText[0]} />
               </p>
             }
@@ -460,16 +489,16 @@ export default function UniversitiesGuidePage() {
             <p className="font-display text-xl leading-snug font-semibold text-pretty text-white sm:text-[1.75rem]">
               <R text={planLead} />
             </p>
-            <div className="space-y-4">
+            <ReadMore id="more-plan" label="How CanEdu helps" dark className="space-y-4">
               <p>
                 <R text={planHelp} />
               </p>
               <p>
                 <R text={planCompare} />
               </p>
-            </div>
+            </ReadMore>
           </div>
-          <p className="mt-8 text-lg font-bold sm:mt-12 sm:text-xl">
+          <p className="mt-6 text-lg font-bold sm:mt-12 sm:text-xl">
             <R text={planCta} />
           </p>
           <Button href="/contact" variant="white" size="lg" className="mt-4 w-full sm:w-auto">
