@@ -37,6 +37,7 @@ export const siteConfig = {
     timeZoneNote: "Central Time (Winnipeg)",
   },
 
+  // `lines`: how a long name breaks over two lines in the laptop menu
   nav: [
     { label: "Home", href: "/" },
     {
@@ -44,9 +45,13 @@ export const siteConfig = {
       href: "/admission-in-canada",
       children: [{ label: "Study Permit Application Guide", href: "/admission-in-canada/study-permit-guide" }],
     },
-    { label: "Universities", href: "/universities-admissions-scholarships" },
-    { label: "PR Targeted Study Program", href: "/pr-targeted-study-program" },
-    { label: "Best Province for Student PR", href: "/best-province-for-student-pr" },
+    {
+      label: "Universities, Admissions and Scholarships",
+      lines: ["Universities, Admissions", "and Scholarships"],
+      href: "/universities-admissions-scholarships",
+    },
+    { label: "PR Targeted Study Program", lines: ["PR Targeted", "Study Program"], href: "/pr-targeted-study-program" },
+    { label: "Best Province for Student PR", lines: ["Best Province", "for Student PR"], href: "/best-province-for-student-pr" },
     { label: "Our Team", href: "/our-team" },
   ],
 } as const;

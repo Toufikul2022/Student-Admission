@@ -169,7 +169,7 @@ export default function UniversitiesGuidePage() {
         alt="Three smiling students with backpacks and Canadian flags on a tree-lined campus path"
         title={TITLE}
         crumbs={[
-          { name: "Universities, Admissions & Scholarships", href: PATH },
+          { name: "Universities, Admissions and Scholarships", href: PATH },
         ]}
         cta={{ label: "Explore universities", href: "#universities" }}
         imageClassName="object-[center_30%]"

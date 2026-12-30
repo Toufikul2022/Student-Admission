@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 
-type NavItem = { label: string; href: string; children?: readonly { label: string; href: string }[] };
+type NavItem = { label: string; href: string; lines?: readonly [string, string]; children?: readonly { label: string; href: string }[] };
 const NAV: readonly NavItem[] = siteConfig.nav;
 
 function matches(pathname: string, href: string) {
@@ -65,14 +65,21 @@ export function Header() {
             {NAV.map((item) => {
               const active = isActive(pathname, item.href);
               const linkClass = cn(
-                "relative rounded-full px-1.5 py-2 text-[0.9rem] font-medium whitespace-nowrap transition-colors min-[1440px]:px-3 min-[1440px]:text-[0.95rem] 2xl:px-4",
-                active ? "text-primary-700 underline decoration-2 underline-offset-8" : "text-ink hover:text-primary-700",
+                "relative block px-2 py-2 text-[0.9rem] leading-[1.25] font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 min-[1440px]:px-3 min-[1440px]:text-[0.95rem] min-[1440px]:after:inset-x-3",
+                active ? "text-primary-700 after:bg-primary-700" : "text-ink hover:text-primary-700",
               );
               if (!item.children?.length) {
                 return (
                   <li key={item.href}>
                     <Link href={item.href} aria-current={active ? "page" : undefined} className={linkClass}>
-                      {item.label}
+                      {item.lines ? (
+                        <>
+                          <span className="block min-[1800px]:inline">{item.lines[0]}</span>{" "}
+                          <span className="block min-[1800px]:inline">{item.lines[1]}</span>
+                        </>
+                      ) : (
+                        item.label
+                      )}
                     </Link>
                   </li>
                 );
@@ -81,7 +88,7 @@ export function Header() {
               const menuId = `submenu-${item.href.replace(/\W+/g, "")}`;
               return (
                 <li key={item.href} data-dropdown className="group relative flex items-center">
-                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(linkClass, "pr-1 2xl:pr-1")}>
+                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn(linkClass, "pr-1 after:right-1 min-[1440px]:pr-1 min-[1440px]:after:right-1")}>
                     {item.label}
                   </Link>
                   <button
