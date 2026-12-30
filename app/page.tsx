@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { ServiceGrid } from "@/components/home/ServiceGrid";
-import { StudySteps } from "@/components/home/StudySteps";
-import { FeaturedInstitutions } from "@/components/home/FeaturedInstitutions";
-import { FieldChips } from "@/components/home/FieldChips";
-import { Testimonials } from "@/components/home/Testimonials";
 import { Faq } from "@/components/home/Faq";
-import { PromoBanner } from "@/components/home/PromoBanner";
+import {
+  HomeClosing,
+  HomeInstitutions,
+  HomeIntro,
+  HomeJourney,
+  HomeSop,
+  HomeStudyPermit,
+  homeGuideFaqs,
+} from "@/components/home/HomeGuide";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
-import { homeFaqs } from "@/content/home";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/config/site";
 
@@ -23,13 +25,16 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <ServiceGrid />
-      <StudySteps />
-      <FeaturedInstitutions />
-      <FieldChips />
-      <PromoBanner />
-      <Testimonials />
-      <Faq faqs={homeFaqs} />
+      {/* Hero above = photo header + image slider (unchanged). New homepage content below. */}
+      <HomeIntro />
+      <HomeJourney />
+      <HomeInstitutions />
+      <HomeStudyPermit />
+      <HomeSop />
+      <div className="border-t border-line bg-mist">
+        <Faq faqs={homeGuideFaqs} title="Frequently Asked Questions" id="home-faq" />
+      </div>
+      <HomeClosing />
       <LeadFormSection />
     </>
   );
