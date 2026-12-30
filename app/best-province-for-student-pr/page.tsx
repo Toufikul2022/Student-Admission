@@ -463,14 +463,6 @@ export default function BestProvinceForStudentPrPage() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#pnp"
-                  className="inline-flex min-h-10 items-center rounded-full bg-primary-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
-                >
-                  Provincial nomination
-                </a>
-              </li>
             </ul>
           </nav>
         </Container>
