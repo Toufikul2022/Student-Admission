@@ -367,3 +367,12 @@ h3 {
 
 /* Team profile dialog: keep the page behind it still */
 html:has(.team-dialog[open]) { overflow: hidden; }
+.team-dialog[open] { animation: team-dialog 240ms ease-out; }
+@keyframes team-dialog {
+  from { opacity: 0; transform: translateY(16px); }
+}
+/* Lead portrait dissolves into the black section: at the foot on phones, at the sides on desktop */
+.team-portrait { mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 62%, transparent 98%); }
+@media (min-width: 1024px) {
+  .team-portrait { mask-image: linear-gradient(to right, transparent 4%, #000 34%, #000 80%, transparent); }
+}

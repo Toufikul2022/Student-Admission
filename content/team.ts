@@ -10,7 +10,7 @@ export type TeamMember = {
 export const lead = {
   name: "Dr. Muhammad Abrar",
   title: "Barrister & Solicitor",
-  photo: "/images/team/muhammad-abrar-71e20853.webp",
+  photo: "/images/team/muhammad-abrar-wide-1edc8dfc.webp",
   phone: "+1 (204) 442-2786",
   email: "doctor@amcaim.ca",
   profileUrl: "https://amcaim.ca/dr-muhammad-abrar/",
