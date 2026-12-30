@@ -19,6 +19,8 @@ import { Container } from "@/components/ui/Container";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqSchema } from "@/lib/schema";
+import { EmailCard } from "@/components/ui/EmailCard";
+import { JourneyNav } from "./JourneyNav";
 import { MapleLeaf } from "./MapleLeaf";
 import { Button } from "@/components/ui/Button";
 
@@ -264,14 +266,16 @@ export function HomeIntro() {
   return (
     <section aria-label="About CanEdu Pathway" className="py-12 sm:py-20 lg:py-24">
       <Container>
-        <span aria-hidden="true" className="block h-1.5 w-12 rounded-full bg-primary-600" />
-        <div className="lg:grid lg:grid-cols-[1.6fr_1fr] lg:gap-16">
-          <p className="mt-6 font-display text-[1.6rem] leading-snug font-semibold text-pretty text-black sm:text-[2.1rem] sm:leading-[1.25]">
-            Studying in Canada is an important investment in your future. Before deciding where and what to study, understand how your educational
-            choices may affect your career, work authorization after graduation and future permanent residency options. A popular program and a
-            well-known university is a good start for every international student.
+        <p className="font-display text-[2.6rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance text-black sm:text-6xl lg:text-[5rem]">
+          Studying in Canada is an important investment <span className="whitespace-nowrap text-primary-600">in your future.</span>
+        </p>
+        <div className="mt-8 grid gap-5 border-t-2 border-black pt-6 sm:mt-12 sm:pt-8 lg:grid-cols-2 lg:gap-16">
+          <p className="text-lg leading-relaxed font-medium text-pretty text-black sm:text-[1.35rem] sm:leading-[1.55]">
+            Before deciding where and what to study, understand how your educational choices may affect your career, work authorization after
+            graduation and future permanent residency options. A popular program and a well-known university is a good start for every
+            international student.
           </p>
-          <p className="mt-6 max-w-[62ch] text-[1.0625rem] leading-relaxed text-slate sm:text-lg lg:mt-7">
+          <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-slate sm:text-lg">
             CanEdu brings together educational information, immigration requirements and Canadian labour market data to help you compare your
             options. Our approach begins with your qualifications, academic interests, financial circumstances and permanent residency plans, rather
             than simply recommending a school.
@@ -281,6 +285,8 @@ export function HomeIntro() {
     </section>
   );
 }
+
+const journeyTitles = journey.map((s) => s.title);
 
 export function HomeJourney() {
   return (
@@ -296,21 +302,7 @@ export function HomeJourney() {
             completing your education and exploring future immigration opportunities. Understanding each stage before beginning your application can
             help you make informed decisions and develop a well-structured education and immigration plan.
           </p>
-          <nav aria-label="Journey steps" className="mt-8 hidden border-t border-line pt-4 lg:block">
-            <ol>
-              {journey.map((step, i) => (
-                <li key={step.title}>
-                  <a
-                    href={`#step-${i + 1}`}
-                    className="group flex gap-3 rounded-lg py-1.5 text-[0.95rem] text-ink transition-colors hover:text-primary-700"
-                  >
-                    <span className="w-6 shrink-0 font-display font-bold text-primary-600 tabular-nums">{i + 1}</span>
-                    <span className="underline-offset-4 group-hover:underline">{step.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <JourneyNav steps={journeyTitles} />
         </div>
 
         <ol className="relative mt-10 lg:mt-0">
@@ -321,12 +313,14 @@ export function HomeJourney() {
             return (
               <li key={step.title} id={`step-${i + 1}`} className="relative scroll-mt-24 pb-4 last:pb-0 sm:pb-6 sm:pl-20">
                 {/* the route: runs from this marker to the next, and stops at the last one */}
-                {!goal && <span aria-hidden="true" className="absolute top-6 -bottom-6 left-[1.4375rem] hidden w-0.5 bg-primary-600/40 sm:block" />}
+                {!goal && (
+                  <span aria-hidden="true" className="absolute top-6 -bottom-6 left-[1.375rem] hidden w-1 bg-line sm:block">
+                    <span className="route-fill absolute inset-0 origin-top bg-primary-600" />
+                  </span>
+                )}
                 <span
                   aria-hidden="true"
-                  className={`absolute top-6 left-0 hidden size-12 items-center justify-center rounded-full font-display text-lg font-bold ring-8 ring-mist sm:flex ${
-                    goal ? "bg-primary-600 text-white" : "border-2 border-primary-600 bg-white text-primary-700"
-                  }`}
+                  className="route-marker absolute top-6 left-0 hidden size-12 items-center justify-center rounded-full border-2 border-primary-600 bg-primary-600 font-display text-lg font-bold text-white ring-8 ring-mist sm:flex"
                 >
                   {goal ? <MapleLeaf className="w-6" /> : n}
                 </span>
@@ -365,11 +359,11 @@ const SCALE_YEARS = 5;
 /** Program length drawn on a shared 0–5 year scale, so the cards can be compared at a glance. */
 function LengthScale({ label, min, max }: { label: string; min: number; max: number }) {
   return (
-    <div className="mt-4">
-      <p className="font-display text-lg font-semibold text-primary-700">{label}</p>
-      <div aria-hidden="true" className="mt-1.5 grid grid-cols-5 gap-1">
+    <div className="mt-auto pt-6">
+      <p className="font-display text-[1.75rem] leading-none font-bold text-primary-700">{label}</p>
+      <div aria-hidden="true" className="mt-3 grid grid-cols-5 gap-1">
         {Array.from({ length: SCALE_YEARS }, (_, y) => (
-          <span key={y} className={`h-1.5 rounded-full ${y < min ? "bg-primary-600" : y < max ? "bg-primary-200" : "bg-cloud"}`} />
+          <span key={y} className={`h-2 first:rounded-l-full last:rounded-r-full ${y < min ? "bg-primary-600" : y < max ? "bg-primary-200" : "bg-cloud"}`} />
         ))}
       </div>
     </div>
@@ -397,20 +391,20 @@ export function HomeInstitutions() {
           {qualifications.map((q) => (
             <li
               key={q.title}
-              className="reveal flex flex-col rounded-2xl border border-line bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-primary-600 hover:shadow-card-hover sm:p-7"
+              className="reveal group flex flex-col rounded-2xl bg-mist p-5 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-card-hover sm:rounded-3xl sm:p-8"
             >
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-[1.4rem] leading-tight font-bold text-black">{q.title}</h3>
-                <q.icon aria-hidden="true" className="size-8 shrink-0 text-primary-600" strokeWidth={1.5} />
+                <h3 className="text-2xl leading-tight font-bold text-black sm:text-[1.75rem]">{q.title}</h3>
+                <q.icon aria-hidden="true" className="size-9 shrink-0 self-start text-primary-600" strokeWidth={1.5} />
               </div>
-              {q.length && <LengthScale label={q.length} min={q.years![0]} max={q.years![1]} />}
               <p className="mt-4 leading-relaxed text-slate">{q.body}</p>
+              {q.length && <LengthScale label={q.length} min={q.years![0]} max={q.years![1]} />}
             </li>
           ))}
         </ul>
 
-        <div className="mt-8 grid gap-6 rounded-3xl bg-mist p-5 text-[1.0625rem] leading-relaxed text-ink sm:mt-12 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
-          <div className="space-y-4">
+        <div className="reveal mt-4 grid overflow-hidden rounded-2xl text-[1.0625rem] leading-relaxed sm:mt-6 sm:rounded-3xl lg:grid-cols-2">
+          <div className="space-y-4 bg-mist p-5 text-ink sm:p-10 lg:p-12">
             <p>
               According to IRCC, graduates of bachelor’s, master’s and doctoral degree programs are exempt from the PGWP field-of-study requirement.
               Graduates of other university, college, polytechnic and non-university programs may be required to complete an eligible field of study
@@ -422,10 +416,13 @@ export function HomeInstitutions() {
               prospects after graduation.
             </p>
           </div>
-          <p className="font-display text-[1.4rem] leading-snug font-semibold text-pretty text-black sm:text-[1.75rem]">
-            Choosing the right educational institution should not be based solely on its reputation or ranking, but also on the relevance of its
+          <div className="relative isolate flex items-end overflow-hidden bg-primary-600 p-5 pt-16 text-white sm:p-10 sm:pt-24 lg:p-12">
+            <MapleLeaf className="absolute -top-24 -right-20 -z-10 w-96 rotate-12 text-primary-700" />
+            <p className="font-display text-[1.6rem] leading-[1.2] font-bold text-pretty sm:text-[2.1rem]">
+              Choosing the right educational institution should not be based solely on its reputation or ranking, but also on the relevance of its
             programs to your academic background, career objectives and future immigration opportunities in Canada.
           </p>
+          </div>
         </div>
       </Container>
     </section>
@@ -451,7 +448,7 @@ export function HomeStudyPermit() {
     },
   ];
   return (
-    <section aria-labelledby="study-permit" className="relative isolate overflow-hidden bg-black py-12 text-white sm:py-20 lg:py-28">
+    <section aria-labelledby="study-permit" className="relative isolate overflow-hidden bg-black py-12 text-white sm:py-20 lg:mx-6 lg:rounded-[2.5rem] lg:py-28">
       <MapleLeaf className="absolute -top-24 -right-40 -z-10 w-[36rem] rotate-12 text-white/[0.04] sm:w-[52rem]" />
       <Container>
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -484,7 +481,7 @@ export function HomeStudyPermit() {
         </div>
         <div className="mt-12 border-t border-white/20 lg:mt-20">
           {blocks.map((b) => (
-            <div key={b.title} className="grid gap-3 border-b border-white/20 py-7 sm:py-9 lg:grid-cols-2 lg:gap-16">
+            <div key={b.title} className="group grid gap-3 border-b border-white/20 py-7 last:border-b-0 last:pb-0 sm:py-10 lg:grid-cols-2 lg:gap-16">
               <h3 className="flex items-start gap-4 text-[1.4rem] leading-tight font-bold sm:text-[1.75rem]">
                 <b.icon aria-hidden="true" className="mt-0.5 size-7 shrink-0 text-primary-500" strokeWidth={1.75} />
                 <span className="lg:max-w-[22ch]">{b.title}</span>
@@ -529,11 +526,11 @@ export function HomeSop() {
           questions:
         </p>
         {/* Nine questions: a ruled 3 × 3 sheet on desktop, a simple list on phones */}
-        <ol className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+        <ol className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:rounded-3xl md:grid-cols-3">
           {sopQuestions.map((q, i) => (
-            <li key={q} className="flex gap-3 bg-white px-4 py-4 leading-relaxed text-ink transition-colors hover:bg-primary-50 md:px-6 md:py-6">
-              <HelpCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
-              <span>
+            <li key={q} className="group flex gap-3 bg-white px-4 py-4 text-ink transition-colors duration-200 hover:bg-primary-600 hover:text-white md:min-h-44 md:flex-col md:justify-between md:gap-6 md:p-7">
+              <HelpCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600 transition-colors group-hover:text-white md:size-7" strokeWidth={1.75} />
+              <span className="leading-relaxed md:font-display md:text-[1.35rem] md:leading-snug md:font-semibold">
                 <span className="sr-only">{i + 1}. </span>
                 {q}
               </span>
@@ -601,6 +598,9 @@ export function HomeFaq() {
           <h2 id="home-faq-title" className={`${H2} text-black`}>
             Frequently Asked Questions
           </h2>
+          <div className="mt-8 hidden lg:block">
+            <EmailCard />
+          </div>
         </div>
         <div className="mt-8 lg:mt-0">
           <Accordion items={homeGuideFaqs.map((f, i) => ({ id: `home-faq-${i}`, title: f.q, content: <p>{f.a}</p> }))} />

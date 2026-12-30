@@ -43,7 +43,7 @@ export default function HomePage() {
           ["home-faq-title", "Frequently Asked Questions"],
         ]}
       />
-      <LeadFormSection />
+      <LeadFormSection card />
     </>
   );
 }
