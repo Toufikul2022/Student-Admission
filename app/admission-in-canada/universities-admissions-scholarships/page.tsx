@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BadgeCheck, BriefcaseBusiness, CalendarClock, FlaskConical, Info, Users } from "lucide-react";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
+import { PROVINCE_MAP } from "@/components/guide/province-map";
 import { ProvinceExplorer } from "@/components/guide/ProvinceExplorer";
 import { MapleLeaf } from "@/components/home/MapleLeaf";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -85,20 +86,6 @@ function ReadMore({
 
 const INTAKE_STYLE = ["bg-primary-600 text-white", "bg-black text-white", "bg-white text-black"];
 const INTAKE_MONTHS = ["Sep Oct Nov Dec", "Jan Feb Mar Apr", "May Jun Jul Aug"];
-/** Tile map of Canada: [column, row] in an 8 × 3 grid */
-const MAP: Record<string, { code: string; at: [number, number] }> = {
-  "british-columbia": { code: "BC", at: [1, 2] },
-  alberta: { code: "AB", at: [2, 2] },
-  saskatchewan: { code: "SK", at: [3, 2] },
-  manitoba: { code: "MB", at: [4, 2] },
-  ontario: { code: "ON", at: [5, 2] },
-  quebec: { code: "QC", at: [6, 2] },
-  "new-brunswick": { code: "NB", at: [7, 2] },
-  "prince-edward-island": { code: "PE", at: [8, 2] },
-  "nova-scotia": { code: "NS", at: [8, 3] },
-  "newfoundland-and-labrador": { code: "NL", at: [8, 1] },
-};
-
 /** End of the world-rank scale beside the table */
 const SCALE_END = 250;
 
@@ -473,7 +460,7 @@ export default function UniversitiesGuidePage() {
                 <R text={g.provincesIntroText[0]} />
               </p>
             }
-            panels={g.provinces.map((p) => ({ id: p.id, name: p.name, ...MAP[p.id], content: <ProvincePanel p={p} /> }))}
+            panels={g.provinces.map((p) => ({ id: p.id, name: p.name, ...PROVINCE_MAP[p.id], content: <ProvincePanel p={p} /> }))}
           />
         </Container>
       </section>

@@ -1,32 +1,24 @@
-import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowUp,
-  BriefcaseBusiness,
-  Calculator,
   Cpu,
   Factory,
-  FileCheck2,
   GraduationCap,
   HardHat,
   HeartPulse,
-  Info,
   Lightbulb,
-  ListChecks,
   Pickaxe,
   Sprout,
-  Target,
-  TrendingUp,
   Wrench,
 } from "lucide-react";
 import { PhotoHero } from "@/components/ui/PhotoHero";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
-import { Faq } from "@/components/home/Faq";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
 import { DataTable } from "@/components/charts/DataTables";
+import { BlackPanel, BODY, Ext, GuideFaq, H2, Note, PlanPanel, SECTION, SplitHead, Steps } from "@/components/guide/kit";
+import { PROVINCE_MAP } from "@/components/guide/province-map";
+import { ProvinceExplorer } from "@/components/guide/ProvinceExplorer";
+import { GuideContentsButton } from "@/components/ui/GuideContentsButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -39,26 +31,6 @@ const DESCRIPTION =
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, type: "article" });
 
 const COLORS = ["#B8387F", "#8DB63C", "#3B7DDD", "#F5A02E", "#1AA08C", "#1A9DB8", "#F28C3C", "#E6B800", "#6C84CC", "#9B59B6"];
-
-function Section({ id, title, children, grey }: { id: string; title: string; children: ReactNode; grey?: boolean }) {
-  return (
-    <section aria-labelledby={id} className={grey ? "bg-mist py-12 sm:py-20" : "py-12 sm:py-20"}>
-      <Container className="max-w-5xl">
-        <SectionHeading id={id} title={title} underline />
-        <div className="prose-guide">{children}</div>
-      </Container>
-    </section>
-  );
-}
-
-function Note({ children, icon: Icon = Info }: { children: ReactNode; icon?: LucideIcon }) {
-  return (
-    <p className="not-prose mt-6 flex gap-3 rounded-xl border-l-4 border-primary-600 bg-white p-4 text-[0.95rem] leading-relaxed text-ink shadow-card sm:text-base">
-      <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
-      <span>{children}</span>
-    </p>
-  );
-}
 
 type Field = { icon: LucideIcon; label: string; text: string };
 type Province = {
@@ -281,34 +253,28 @@ const provinces: Province[] = [
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
-const chooseSteps: { icon: LucideIcon; title: string; body: string }[] = [
+const chooseSteps: { title: string; body: string }[] = [
   {
-    icon: Target,
     title: "Identify the job you want.",
     body: "Think about the specific occupations your program can prepare you for. Read job descriptions and understand the qualifications employers expect.",
   },
   {
-    icon: TrendingUp,
     title: "Check employment opportunities.",
     body: "Use Government of Canada Job Bank and provincial labour market reports to compare job prospects in the provinces and cities you are considering. Look at both current job openings and future demand.",
   },
   {
-    icon: FileCheck2,
     title: "Confirm post-graduation work permit eligibility.",
     body: "Check IRCC’s official information and confirm with the school before paying tuition. Not every program at an eligible institution qualifies. The length of your program and the language and field-of-study requirements may also affect your eligibility.",
   },
   {
-    icon: ListChecks,
     title: "Understand professional requirements.",
     body: "Nursing, medicine, engineering, teaching, psychology and many trades may require a provincial licence, certification or additional training. Find out what is required before enrolling.",
   },
   {
-    icon: Calculator,
     title: "Compare education and living costs.",
     body: "Check tuition, housing, transportation and other expenses for the full length of your program. Statistics Canada publishes average tuition fees across provinces, but your actual costs depend on the institution, program and community.",
   },
   {
-    icon: GraduationCap,
     title: "Plan for your future, not only permanent residence.",
     body: "Choose a program that provides useful qualifications and realistic employment opportunities even if immigration requirements change before you graduate. Keep your study permit valid and follow its conditions.",
   },
@@ -378,107 +344,20 @@ const faqs = [
   },
 ];
 
-export default function BestProvinceForStudentPrPage() {
+function ProvincePanel({ p }: { p: Province }) {
   return (
     <>
-      <JsonLd data={articleSchema({ title: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-12-29", dateModified: "2026-12-29" })} />
-      <PhotoHero
-        src="/images/pages/study-in-canada-5183d380.webp"
-        alt="Graduate raising a Canadian flag under a Study in Canada banner, overlooking mountains, lakes and forest"
-        title={TITLE}
-        crumbs={[{ name: "Best Province for Student PR", href: PATH }]}
-        cta={{ label: "Compare provinces", href: "#by-province" }}
-        imageClassName="object-right sm:object-[70%_center]"
-      />
-
-      {/* Intro */}
-      <section className="py-10 sm:py-20">
-        <Container className="max-w-5xl">
-          <div className="prose-guide">
-            <p className="text-lg leading-relaxed sm:text-xl">
-              Choosing the right province is an important part of planning your education and future in Canada. If your long-term goal is
-              permanent residence (PR), it is important to choose a province where your education can lead to meaningful employment. The
-              province, university and study program you choose can affect your career opportunities, the cost of your education and your
-              ability to gain Canadian work experience after graduation.
-            </p>
-            <p>
-              Canada welcomes international students across the country, but each province has different workforce needs. Some need more
-              health care professionals and early childhood educators, while others have a greater need for workers in agriculture,
-              manufacturing, construction, energy or skilled trades. Choosing a program that prepares you for these jobs can help you build a
-              career and may support your future immigration plans.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <Section id="good-choice" title="What Makes a Province a Good Choice?" grey>
-        <p>
-          Look for a province with job opportunities in the field you intend to study, a program that prepares you for the qualifications
-          employers require, and living costs that suit your budget. A smaller province may offer strong opportunities in a particular field,
-          while larger provinces may have more employers and a wider range of careers.
-        </p>
-        <p>
-          Employment and Social Development Canada’s Canadian Occupational Projection System identifies occupations that may face shortages
-          in the coming years. Government of Canada Job Bank also provides job outlooks by occupation and region. Use these resources to see
-          where your chosen skills are likely to be needed.
-        </p>
-        <p>
-          Before applying, check that your exact program and institution are eligible for a post-graduation work permit (PGWP). This permit
-          can allow eligible graduates to work in Canada after their studies. According to Immigration, Refugees and Citizenship Canada
-          (IRCC), some programs must meet a field-of-study requirement. Graduates of bachelor’s, master’s and doctoral degree programs are
-          exempt from that specific requirement, but they must still meet the other requirements.
-        </p>
-        <Note>
-          <strong>Studying in a province does not guarantee permanent residence.</strong> The best province for you is one where you can
-          complete your education, find suitable work and genuinely build your future.
-        </Note>
-      </Section>
-
-      {/* Students by province + jump links */}
-      <section aria-labelledby="by-province" className="py-12 sm:py-20">
-        <Container className="max-w-5xl">
-          <SectionHeading id="by-province" title="International Students by Province" underline />
-          <div className="prose-guide">
-            <p>
-              The provincial charts cover study permit holders whose permits became effective in each year, based on IRCC’s monthly study
-              permit data. They include all levels of study, not just university and college students. Ontario, British Columbia and Quebec
-              have attracted larger numbers of international students, while Manitoba, Saskatchewan and the Atlantic provinces have attracted
-              fewer.
-            </p>
-            <p>
-              These numbers help students understand where other students have chosen to study. They do not show how many graduates obtained
-              permanent residence or how likely an individual student is to obtain it.
-            </p>
-          </div>
-          <nav aria-label="Jump to a province" className="mt-8">
-            <p className="text-sm font-semibold tracking-wide text-slate uppercase">Jump to a province</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {provinces.map((p) => (
-                <li key={p.id}>
-                  <a
-                    href={`#${p.id}`}
-                    className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-primary-600 hover:text-primary-700"
-                  >
-                    {p.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </Container>
-      </section>
-
-      {/* One section per province */}
-      {provinces.map((p, i) => (
-        <section key={p.id} aria-labelledby={p.id} className={i % 2 === 0 ? "bg-mist py-10 sm:py-16" : "py-10 sm:py-16"}>
-          <Container className="max-w-5xl">
-            <SectionHeading id={p.id} title={p.name} underline className="scroll-mt-24" />
-            <figure className="rounded-2xl border border-line bg-white p-3 sm:p-6">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-16">
+        <h3 className="text-[2.4rem] leading-[0.95] font-bold tracking-[-0.02em] text-balance text-primary-600 sm:text-7xl lg:text-[5.5rem]">{p.name}</h3>
+        <p className={BODY}>{p.intro}</p>
+      </div>
+      <div className="mt-6 grid gap-7 sm:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+        <figure className="flex flex-col justify-center rounded-2xl border border-line bg-white p-3 sm:rounded-[2rem] sm:p-8 lg:self-start">
               <Image
                 src={p.chart.src}
                 width={p.chart.width}
                 height={p.chart.height}
-                sizes="(min-width: 1024px) 960px, 100vw"
+                sizes="(min-width: 1024px) 700px, 100vw"
                 className="h-auto w-full"
                 alt={`Bar chart of study permit holders in ${p.name}: ${fmt(p.permits[0])} in 2023, ${fmt(p.permits[1])} in 2024, ${fmt(p.permits[2])} in 2025 and ${fmt(p.permits[3])} in 2026 (to September 2026).`}
               />
@@ -499,70 +378,150 @@ export default function BestProvinceForStudentPrPage() {
                 <span className="block text-xs sm:hidden">*2026 figures to September 2026</span>
               </figcaption>
             </figure>
-            <div className="prose-guide mt-8">
-              <p>{p.intro}</p>
-            </div>
-            <h3 className="mt-6 text-lg font-bold text-ink sm:mt-8 sm:text-xl">In-demand fields of study</h3>
-            <ul className="mt-3 grid gap-3 sm:mt-4 sm:gap-4 md:grid-cols-3">
-              {p.fields.map((f) => (
-                <li
-                  key={f.label}
-                  className="rounded-xl border border-line border-l-4 border-l-(--c) bg-white p-4 sm:rounded-2xl sm:p-5 md:border-l md:border-t-4 md:border-l-line md:border-t-(--c)"
-                  style={{ "--c": COLORS[i] } as CSSProperties}
-                >
-                  <div className="flex items-center gap-2.5 md:block">
-                    <f.icon aria-hidden="true" className="size-5 shrink-0 text-primary-600 md:size-7" strokeWidth={1.75} />
-                    <p className="font-bold text-ink md:mt-3">{f.label}</p>
-                  </div>
-                  <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/80 sm:text-base">{f.text}</p>
-                </li>
-              ))}
-            </ul>
-            <Note icon={Lightbulb}>{p.tip}</Note>
-            <p className="mt-5 text-right">
-              <a href="#by-province" className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-primary-700 hover:underline">
-                <ArrowUp aria-hidden="true" className="size-4" />
-                All provinces
-              </a>
-            </p>
-          </Container>
-        </section>
-      ))}
-
-      {/* How to choose */}
-      <section aria-labelledby="how-to-choose" className="py-12 sm:py-20">
-        <Container className="max-w-6xl">
-          <SectionHeading id="how-to-choose" title="How to Choose the Right Province and Study Program" underline />
-          <p className="max-w-4xl text-[1.0625rem] leading-relaxed text-ink">
-            Choosing a field of study is not only about personal interests. It is also about identifying where your skills could be needed in
-            Canada after graduation. The following steps can help you choose a program that supports your long-term education and career
-            goals.
-          </p>
-          <ol className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {chooseSteps.map((s, i) => (
-              <li key={s.title} className="flex flex-col rounded-2xl border border-line bg-white p-4 sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-bold text-white sm:size-10 sm:text-base">{i + 1}</span>
-                  <s.icon aria-hidden="true" className="size-7 text-primary-600" strokeWidth={1.75} />
-                </div>
-                <h3 className="mt-3 text-lg font-bold text-ink sm:mt-4">
-                  <span className="sr-only">Step {i + 1}: </span>
-                  {s.title}
-                </h3>
-                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink/80 sm:mt-2 sm:text-base">{s.body}</p>
+        <div>
+          <h4 className="font-display text-[1.5rem] leading-tight font-bold text-black sm:text-3xl">In-demand fields of study</h4>
+          <ul className="mt-3 border-t-2 border-black sm:mt-5">
+            {p.fields.map((f) => (
+              <li key={f.label} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-line py-4 sm:gap-x-5 sm:py-6">
+                <f.icon aria-hidden="true" className="row-span-2 size-7 text-primary-600 sm:size-9" strokeWidth={1.5} />
+                <p className="font-display text-xl leading-tight font-bold text-black sm:text-2xl">{f.label}</p>
+                <p className="mt-1 leading-relaxed text-ink">{f.text}</p>
               </li>
             ))}
-          </ol>
-          <p className="mt-8 max-w-4xl text-[1.0625rem] leading-relaxed text-ink">
-            A carefully chosen province and study program can help you gain the Canadian education, skills and work experience needed to build
-            a successful career. Permanent residence remains a separate decision based on your eligibility and the requirements in place when
-            you apply.
+          </ul>
+        </div>
+      </div>
+      <div className="mt-6 sm:mt-10">
+        <Note icon={Lightbulb}>{p.tip}</Note>
+      </div>
+    </>
+  );
+}
+
+export default function BestProvinceForStudentPrPage() {
+  return (
+    <>
+      <JsonLd data={articleSchema({ title: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-12-29", dateModified: "2026-12-29" })} />
+      <PhotoHero
+        src="/images/pages/study-in-canada-5183d380.webp"
+        alt="Graduate raising a Canadian flag under a Study in Canada banner, overlooking mountains, lakes and forest"
+        title={TITLE}
+        crumbs={[{ name: "Best Province for Student PR", href: PATH }]}
+        cta={{ label: "Compare provinces", href: "#by-province" }}
+        imageClassName="object-right sm:object-[70%_center]"
+      />
+
+      {/* Introduction */}
+      <section id="introduction" aria-label="Introduction" className={SECTION}>
+        <Container>
+          <p className="max-w-6xl font-display text-[1.9rem] leading-[1.1] font-bold tracking-[-0.015em] text-balance text-black sm:text-6xl sm:leading-[1.04]">
+            Choosing the right province is an important part of planning your education and future in Canada.
+          </p>
+          <div className="mt-6 grid gap-5 border-t-2 border-black pt-6 sm:mt-12 sm:pt-8 lg:grid-cols-2 lg:gap-16">
+            <p className="text-[1.0625rem] leading-relaxed text-pretty text-ink sm:text-xl sm:leading-relaxed">
+              If your long-term goal is permanent residence (PR), it is important to choose a province where your education can lead to meaningful employment. The province, university and study program you choose can affect your career opportunities, the cost of your education and your ability to gain Canadian work experience after graduation.
+            </p>
+            <p className={BODY}>
+              Canada welcomes international students across the country, but each province has different workforce needs. Some need more
+              health care professionals and early childhood educators, while others have a greater need for workers in agriculture,
+              manufacturing, construction, energy or skilled trades. Choosing a program that prepares you for these jobs can help you build a
+              career and may support your future immigration plans.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* What makes a good choice */}
+      <section aria-labelledby="good-choice" className={`bg-mist ${SECTION}`}>
+        <Container>
+          <div className="grid gap-5 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 id="good-choice" className={`${H2} text-black`}>
+                What Makes a Province a Good Choice?
+              </h2>
+              <p className="mt-5 text-[1.0625rem] leading-relaxed text-pretty text-black sm:mt-8 sm:text-xl sm:leading-relaxed">
+                Look for a province with job opportunities in the field you intend to study, a program that prepares you for the qualifications
+                employers require, and living costs that suit your budget. A smaller province may offer strong opportunities in a particular field,
+                while larger provinces may have more employers and a wider range of careers.
+              </p>
+            </div>
+            <div className={`space-y-4 ${BODY}`}>
+              <p>
+              Employment and Social Development Canada’s Canadian Occupational Projection System identifies occupations that may face shortages
+              in the coming years. Government of Canada Job Bank also provides job outlooks by occupation and region. Use these resources to see
+              where your chosen skills are likely to be needed.
+            </p>
+              <p>
+              Before applying, check that your exact program and institution are eligible for a post-graduation work permit (PGWP). This permit
+              can allow eligible graduates to work in Canada after their studies. According to Immigration, Refugees and Citizenship Canada
+              (IRCC), some programs must meet a field-of-study requirement. Graduates of bachelor’s, master’s and doctoral degree programs are
+              exempt from that specific requirement, but they must still meet the other requirements.
+            </p>
+            </div>
+          </div>
+          <p className="mt-7 rounded-2xl bg-primary-700 p-5 leading-relaxed text-white sm:mt-14 sm:rounded-[2rem] sm:p-10 sm:text-xl sm:leading-relaxed lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
+            <strong className="block font-display text-[1.5rem] leading-tight font-bold text-balance max-lg:mb-2 sm:text-4xl">
+              Studying in a province does not guarantee permanent residence.
+            </strong>{" "}
+            <span>
+              The best province for you is one where you can complete your education, find suitable work and genuinely build your future.
+            </span>
           </p>
         </Container>
       </section>
 
+      {/* Provinces, one at a time */}
+      <section aria-labelledby="by-province" className={SECTION}>
+        <Container>
+          <ProvinceExplorer
+            heading={
+              <h2 id="by-province" className={`${H2} text-black lg:text-6xl lg:text-white`}>
+                International Students by Province
+              </h2>
+            }
+            description={
+              <div className="mt-4 space-y-3 leading-relaxed text-ink sm:text-[1.0625rem] lg:mt-0 lg:pt-8 lg:text-base lg:text-white/80">
+                <p>
+              The provincial charts cover study permit holders whose permits became effective in each year, based on IRCC’s monthly study
+              permit data. They include all levels of study, not just university and college students. Ontario, British Columbia and Quebec
+              have attracted larger numbers of international students, while Manitoba, Saskatchewan and the Atlantic provinces have attracted
+              fewer.
+            </p>
+                <p>
+              These numbers help students understand where other students have chosen to study. They do not show how many graduates obtained
+              permanent residence or how likely an individual student is to obtain it.
+            </p>
+              </div>
+            }
+            panels={provinces.map((p) => ({ id: p.id, name: p.name, ...PROVINCE_MAP[p.id], content: <ProvincePanel p={p} /> }))}
+          />
+        </Container>
+      </section>
+
+      {/* How to choose */}
+      <BlackPanel labelledBy="how-to-choose">
+        <SplitHead id="how-to-choose" title="How to Choose the Right Province and Study Program" dark>
+          <p>
+              Choosing a field of study is not only about personal interests. It is also about identifying where your skills could be needed in
+              Canada after graduation. The following steps can help you choose a program that supports your long-term education and career
+              goals.
+            </p>
+        </SplitHead>
+        <Steps id="choose" steps={chooseSteps} dark />
+        <p className="mt-6 max-w-[80ch] leading-relaxed text-white sm:mt-12 sm:text-lg">
+          A carefully chosen province and study program can help you gain the Canadian education, skills and work experience needed to build
+          a successful career. Permanent residence remains a separate decision based on your eligibility and the requirements in place when
+          you apply.
+        </p>
+      </BlackPanel>
+
       {/* PNP */}
-      <Section id="pnp" title="Provincial Nomination by Province" grey>
+      <section aria-labelledby="pnp" className={SECTION}>
+        <Container>
+          <h2 id="pnp" className={`${H2} text-black`}>
+            Provincial Nomination by Province
+          </h2>
+          <div className="mt-6 sm:mt-12 [&>figure]:my-0">
         <DataTable
           label="Study permit holders and provincial nomination (PNP) allocation by province"
           mobile="stack-grid"
@@ -578,85 +537,85 @@ export default function BestProvinceForStudentPrPage() {
             };
           })}
         />
-        <Note>
-          <strong>Note:</strong> Students may consider universities in provinces that offer better opportunities for permanent residence. PNP
-          % shows each province’s nomination allocation as a percentage of its study permit holders.
-        </Note>
-        <p className="mt-8">
-          The Provincial Nominee Program (PNP) allows Canadian provinces and territories to nominate individuals who have the education,
-          skills and work experience needed to contribute to their economies and who intend to live in the respective province or territory.
-          Each province has its own eligibility requirements, immigration priorities and annual nomination limits.
-        </p>
-        <p>
-          According to Canada&apos;s 2027–2029 Immigration Levels Plan, the federal government has set an annual admission target of 95,000
-          permanent residents under the Provincial Nominee Program for each of the three years.
-        </p>
-        <p>
-          For international students, understanding provincial nomination opportunities before selecting a university or study program can
-          help with long-term immigration planning. Provinces such as Manitoba, Saskatchewan and the Atlantic provinces are worth considering
-          because of their workforce needs in health care, education, agriculture, manufacturing and skilled trades.
-        </p>
-        <p>
-          When comparing provinces, students should consider the number of international students, provincial nomination allocations,
-          employment opportunities, in-demand occupations and the cost of living. However, nomination allocations are not reserved
-          exclusively for international graduates and should not be interpreted as permanent residence approval rates.
-        </p>
-        <p>
-          Students should select a province where their educational qualifications can meet local workforce needs, allowing them to develop
-          relevant skills, gain Canadian work experience and potentially qualify for permanent residence in the future.
-        </p>
-      </Section>
-
-      {/* CanEdu */}
-      <section aria-labelledby="plan" className="py-12 sm:py-20">
-        <Container className="max-w-5xl">
-          <div className="-mx-1 rounded-2xl bg-primary-700 p-6 text-white sm:mx-0 sm:rounded-3xl sm:p-12">
-            <BriefcaseBusiness aria-hidden="true" className="size-10 text-white/80" strokeWidth={1.5} />
-            <h2 id="plan" className="mt-4 text-2xl font-bold sm:text-4xl">
-              Plan Your Studies with CanEdu Pathway
-            </h2>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 sm:text-lg [&_a]:font-semibold [&_a]:text-white [&_a]:underline">
+          </div>
+          <div className="mt-6 sm:mt-10">
+            <Note>
+              <strong>Note:</strong> Students may consider universities in provinces that offer better opportunities for permanent residence. PNP
+              % shows each province’s nomination allocation as a percentage of its study permit holders.
+            </Note>
+          </div>
+          <div className="mt-8 grid gap-5 sm:mt-14 lg:grid-cols-2 lg:gap-16">
+            <p className="font-display text-xl leading-snug font-semibold text-pretty text-black sm:text-[1.75rem]">
+              The Provincial Nominee Program (PNP) allows Canadian provinces and territories to nominate individuals who have the education,
+              skills and work experience needed to contribute to their economies and who intend to live in the respective province or territory.
+              Each province has its own eligibility requirements, immigration priorities and annual nomination limits.
+            </p>
+            <div className={`space-y-4 ${BODY}`}>
               <p>
-                Choosing the right province, university and study program can significantly influence your career prospects and future
-                opportunities for permanent residence in Canada. A well-informed decision should consider your academic background, financial
-                circumstances, provincial labour market needs and long-term immigration goals.
-              </p>
+              According to Canada&apos;s 2027–2029 Immigration Levels Plan, the federal government has set an annual admission target of 95,000
+              permanent residents under the Provincial Nominee Program for each of the three years.
+            </p>
               <p>
-                At CanEdu, we help international students make informed educational and immigration decisions with professional legal
-                guidance from our legal advisor, Dr. Muhammad Abrar, a Canadian immigration lawyer and founder of{" "}
-                <a href="https://amcaim.ca/" target="_blank" rel="noopener noreferrer">
-                  A&amp;M Canadian Immigration Law Corporation<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                . His expertise in Canadian immigration law helps students make well-informed decisions about their study permit applications,
-                educational choices and potential pathways to permanent residence. Our services include assessing your study plans, identifying
-                potential immigration opportunities and preparing a comprehensive Statement of Purpose (SOP) and supporting documentation for
-                your study permit application.
-              </p>
+              For international students, understanding provincial nomination opportunities before selecting a university or study program can
+              help with long-term immigration planning. Provinces such as Manitoba, Saskatchewan and the Atlantic provinces are worth considering
+              because of their workforce needs in health care, education, agriculture, manufacturing and skilled trades.
+            </p>
               <p>
-                Our experience includes successful study permit applications involving previous refusals, career changes, professional
-                studies, academic interruptions, extensions and restoration. Read{" "}
-                <a href="https://amcaim.ca/successful-study-permit-cases/" target="_blank" rel="noopener noreferrer">
-                  Our Successful Study Permit Cases<span className="sr-only"> (opens in a new tab)</span>
-                </a>{" "}
-                for selected examples of our work.
-              </p>
+              When comparing provinces, students should consider the number of international students, provincial nomination allocations,
+              employment opportunities, in-demand occupations and the cost of living. However, nomination allocations are not reserved
+              exclusively for international graduates and should not be interpreted as permanent residence approval rates.
+            </p>
               <p>
-                Contact CanEdu for professional guidance on planning your education, preparing your study permit application and
-                understanding your future permanent residence opportunities in Canada.
-              </p>
+              Students should select a province where their educational qualifications can meet local workforce needs, allowing them to develop
+              relevant skills, gain Canadian work experience and potentially qualify for permanent residence in the future.
+            </p>
             </div>
-            <Button href="/contact" variant="white" size="lg" className="mt-8 w-full sm:w-auto">
-              Speak to an Advisor
-            </Button>
           </div>
         </Container>
       </section>
 
-      <div className="border-t border-line bg-mist">
-        <Faq faqs={faqs} title="Frequently Asked Questions" id="province-faq" />
-      </div>
+      <PlanPanel
+        title="Plan Your Studies with CanEdu Pathway"
+        lead={<>Choosing the right province, university and study program can significantly influence your career prospects and future
+            opportunities for permanent residence in Canada. A well-informed decision should consider your academic background, financial
+            circumstances, provincial labour market needs and long-term immigration goals.</>}
+      >
+        <p>
+              At CanEdu, we help international students make informed educational and immigration decisions with professional legal
+              guidance from our legal advisor, Dr. Muhammad Abrar, a Canadian immigration lawyer and founder of{" "}
+              <Ext href="https://amcaim.ca/">A&amp;M Canadian Immigration Law Corporation</Ext>
+              . His expertise in Canadian immigration law helps students make well-informed decisions about their study permit applications,
+              educational choices and potential pathways to permanent residence. Our services include assessing your study plans, identifying
+              potential immigration opportunities and preparing a comprehensive Statement of Purpose (SOP) and supporting documentation for
+              your study permit application.
+            </p>
+        <p>
+              Our experience includes successful study permit applications involving previous refusals, career changes, professional
+              studies, academic interruptions, extensions and restoration. Read{" "}
+              <Ext href="https://amcaim.ca/successful-study-permit-cases/">Our Successful Study Permit Cases</Ext>{" "}
+              for selected examples of our work.
+            </p>
+        <p>
+              Contact CanEdu for professional guidance on planning your education, preparing your study permit application and
+              understanding your future permanent residence opportunities in Canada.
+            </p>
+      </PlanPanel>
 
-      <LeadFormSection />
+      <GuideFaq faqs={faqs} id="province-faq" />
+
+      <GuideContentsButton
+        watchId="introduction"
+        items={[
+          ["introduction", "Introduction"],
+          ["good-choice", "What Makes a Province a Good Choice?"],
+          ["by-province", "International Students by Province"],
+          ["how-to-choose", "How to Choose the Right Province"],
+          ["pnp", "Provincial Nomination by Province"],
+          ["plan", "Plan Your Studies with CanEdu Pathway"],
+          ["province-faq-title", "Frequently Asked Questions"],
+        ]}
+      />
+      <LeadFormSection card />
     </>
   );
 }
