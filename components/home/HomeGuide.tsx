@@ -260,42 +260,23 @@ export const homeGuideFaqs = [
 
 const H2 = "font-display text-[2rem] leading-[1.08] font-bold tracking-[-0.015em] text-balance sm:text-5xl";
 
-/** Student cut-out standing on a red panel with an oversized maple leaf; the head rises above the panel. */
-function CutoutPanel({ src, alt, width, height, className = "" }: { src: string; alt: string; width: number; height: number; className?: string }) {
-  return (
-    <div className={`relative mx-auto w-full max-w-md ${className}`}>
-      <div aria-hidden="true" className="absolute inset-x-0 top-[16%] bottom-0 overflow-hidden rounded-3xl bg-primary-600">
-        <MapleLeaf className="absolute -top-[8%] -right-[22%] w-[95%] rotate-12 text-primary-700" />
-      </div>
-      <Image src={src} alt={alt} width={width} height={height} sizes="(min-width: 1024px) 448px, 90vw" className="relative mx-auto h-auto w-[88%]" />
-    </div>
-  );
-}
-
 export function HomeIntro() {
   return (
-    <section aria-label="About CanEdu Pathway" className="overflow-hidden py-12 sm:py-20 lg:py-24">
-      <Container className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-        <div>
-          <span aria-hidden="true" className="block h-1.5 w-12 rounded-full bg-primary-600" />
+    <section aria-label="About CanEdu Pathway" className="py-12 sm:py-20 lg:py-24">
+      <Container>
+        <span aria-hidden="true" className="block h-1.5 w-12 rounded-full bg-primary-600" />
+        <div className="lg:grid lg:grid-cols-[1.6fr_1fr] lg:gap-16">
           <p className="mt-6 font-display text-[1.6rem] leading-snug font-semibold text-pretty text-black sm:text-[2.1rem] sm:leading-[1.25]">
             Studying in Canada is an important investment in your future. Before deciding where and what to study, understand how your educational
             choices may affect your career, work authorization after graduation and future permanent residency options. A popular program and a
             well-known university is a good start for every international student.
           </p>
-          <p className="mt-6 max-w-[62ch] text-[1.0625rem] leading-relaxed text-slate sm:text-lg">
+          <p className="mt-6 max-w-[62ch] text-[1.0625rem] leading-relaxed text-slate sm:text-lg lg:mt-7">
             CanEdu brings together educational information, immigration requirements and Canadian labour market data to help you compare your
             options. Our approach begins with your qualifications, academic interests, financial circumstances and permanent residency plans, rather
             than simply recommending a school.
           </p>
         </div>
-        <CutoutPanel
-          src="/images/home/hero-1b509042.webp"
-          alt="Smiling graduate in a cap and gown holding a Canadian flag"
-          width={811}
-          height={1077}
-          className="reveal max-w-[19rem] sm:max-w-sm"
-        />
       </Container>
     </section>
   );
@@ -428,8 +409,8 @@ export function HomeInstitutions() {
           ))}
         </ul>
 
-        <div className="relative mt-8 rounded-3xl bg-mist sm:mt-12 lg:grid lg:grid-cols-[1.2fr_1fr]">
-          <div className="space-y-4 p-5 text-[1.0625rem] leading-relaxed text-ink sm:p-10 lg:p-14">
+        <div className="mt-8 grid gap-6 rounded-3xl bg-mist p-5 text-[1.0625rem] leading-relaxed text-ink sm:mt-12 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
+          <div className="space-y-4">
             <p>
               According to IRCC, graduates of bachelor’s, master’s and doctoral degree programs are exempt from the PGWP field-of-study requirement.
               Graduates of other university, college, polytechnic and non-university programs may be required to complete an eligible field of study
@@ -440,21 +421,11 @@ export function HomeInstitutions() {
               scholarship opportunities, program duration, practical training, professional licensing requirements, PGWP eligibility and employment
               prospects after graduation.
             </p>
-            <p className="pt-2 font-display text-[1.4rem] leading-snug font-semibold text-pretty text-black sm:text-[1.75rem]">
-              Choosing the right educational institution should not be based solely on its reputation or ranking, but also on the relevance of its
-              programs to your academic background, career objectives and future immigration opportunities in Canada.
-            </p>
           </div>
-          <div className="relative hidden lg:block">
-            <Image
-              src="/images/home/steps-504567cc.webp"
-              alt="Smiling student with a backpack and a textbook giving a thumbs up"
-              width={965}
-              height={1055}
-              sizes="520px"
-              className="absolute right-6 bottom-0 h-auto w-[92%]"
-            />
-          </div>
+          <p className="font-display text-[1.4rem] leading-snug font-semibold text-pretty text-black sm:text-[1.75rem]">
+            Choosing the right educational institution should not be based solely on its reputation or ranking, but also on the relevance of its
+            programs to your academic background, career objectives and future immigration opportunities in Canada.
+          </p>
         </div>
       </Container>
     </section>
@@ -624,23 +595,14 @@ export function HomeSop() {
 
 export function HomeFaq() {
   return (
-    <section aria-labelledby="home-faq-title" className="bg-mist pt-12 sm:pt-20 lg:pt-28">
+    <section aria-labelledby="home-faq-title" className="bg-mist py-12 sm:py-20 lg:py-28">
       <Container className="lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="flex flex-col">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="home-faq-title" className={`${H2} text-black`}>
             Frequently Asked Questions
           </h2>
-          {/* Stands on the bottom edge of the section */}
-          <Image
-            src="/images/pages/find-university-1ea55bd5.webp"
-            alt="Smiling student in glasses holding a Canadian flag and notebooks"
-            width={1024}
-            height={1055}
-            sizes="400px"
-            className="mt-auto hidden h-auto w-full max-w-sm lg:block"
-          />
         </div>
-        <div className="mt-8 pb-12 sm:pb-20 lg:mt-0 lg:pb-28">
+        <div className="mt-8 lg:mt-0">
           <Accordion items={homeGuideFaqs.map((f, i) => ({ id: `home-faq-${i}`, title: f.q, content: <p>{f.a}</p> }))} />
           <JsonLd data={faqSchema(homeGuideFaqs)} />
         </div>
