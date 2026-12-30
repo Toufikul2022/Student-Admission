@@ -42,11 +42,9 @@ export const siteConfig = {
     {
       label: "Admission in Canada",
       href: "/admission-in-canada",
-      children: [
-        { label: "Study Permit Application Guide", href: "/admission-in-canada/study-permit-guide" },
-        { label: "Universities, Admissions & Scholarships", href: "/admission-in-canada/universities-admissions-scholarships" },
-      ],
+      children: [{ label: "Study Permit Application Guide", href: "/admission-in-canada/study-permit-guide" }],
     },
+    { label: "Universities", href: "/universities-admissions-scholarships" },
     { label: "PR Targeted Study Program", href: "/pr-targeted-study-program" },
     { label: "Best Province for Student PR", href: "/best-province-for-student-pr" },
     { label: "Our Team", href: "/our-team" },

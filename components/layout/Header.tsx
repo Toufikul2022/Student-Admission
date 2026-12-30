@@ -60,12 +60,12 @@ export function Header() {
       <div className="flex h-16 w-full items-center gap-2 px-3 sm:gap-4 sm:px-4 sm:px-6 lg:h-[5.5rem] lg:px-8">
         <Logo />
 
-        <nav aria-label="Main" className="ml-6 hidden xl:block 2xl:ml-10">
+        <nav aria-label="Main" className="ml-3 hidden xl:block min-[1440px]:ml-6 2xl:ml-10">
           <ul className="flex items-center gap-0.5 2xl:gap-1">
             {NAV.map((item) => {
               const active = isActive(pathname, item.href);
               const linkClass = cn(
-                "relative rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors 2xl:px-4",
+                "relative rounded-full px-1.5 py-2 text-[0.9rem] font-medium whitespace-nowrap transition-colors min-[1440px]:px-3 min-[1440px]:text-[0.95rem] 2xl:px-4",
                 active ? "text-primary-700 underline decoration-2 underline-offset-8" : "text-ink hover:text-primary-700",
               );
               if (!item.children?.length) {
@@ -134,7 +134,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/contact" className={buttonClasses("accent", "sm", "px-3 sm:h-11 sm:px-6 sm:text-base")}>
+          <Link href="/contact" className={buttonClasses("accent", "sm", "px-3 sm:h-11 sm:px-6 sm:text-base xl:max-[1439px]:px-4 xl:max-[1439px]:text-[0.95rem]")}>
             Contact Us
           </Link>
           <button
