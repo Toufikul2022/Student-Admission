@@ -2,8 +2,6 @@
 export type TeamMember = {
   slug: string;
   name: string;
-  /** Name in the member's own script, with its language code */
-  native?: { text: string; lang: string };
   role: string;
   photo: string;
   bio: string[];
@@ -39,7 +37,6 @@ export const team: TeamMember[] = [
   {
     slug: "junaidullah-mridha",
     name: "Junaidullah Mridha",
-    native: { text: "জুনায়েদউল্লাহ মৃধা", lang: "bn" },
     role: "Legal Administrative Assistant (Manitoba Provincial Nominee Program)",
     photo: "/images/team/junaidullah-mridha-a426ce94.webp",
     bio: [
@@ -79,7 +76,6 @@ export const team: TeamMember[] = [
   {
     slug: "awais-rashid-saleem",
     name: "Awais Rashid Saleem",
-    native: { text: "ਅਵੈਸ ਰਸ਼ੀਦ ਸਲੀਮ", lang: "pa" },
     role: "Accounting Technician",
     photo: "/images/team/awais-rashid-saleem-2ebdc0f2.webp",
     bio: [

@@ -10,11 +10,6 @@ export function TeamMemberCard({ member }: { member: TeamMember }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = `${member.slug}-profile`;
   const close = () => dialog.current?.close();
-  const native = member.native && (
-    <span lang={member.native.lang} className="mt-1 block font-sans text-[0.8rem] font-medium tracking-normal text-slate sm:text-base">
-      ({member.native.text})
-    </span>
-  );
 
   return (
     <>
@@ -30,7 +25,6 @@ export function TeamMemberCard({ member }: { member: TeamMember }) {
         </div>
         <h3 className="mt-3 text-lg leading-tight font-bold text-black sm:mt-5 sm:text-2xl">
           {member.name}
-          {native}
         </h3>
         <p className="mt-1 text-sm leading-snug font-medium text-primary-700 sm:mt-1.5 sm:text-base">{member.role}</p>
         <button
@@ -50,30 +44,18 @@ export function TeamMemberCard({ member }: { member: TeamMember }) {
         ref={dialog}
         aria-labelledby={titleId}
         onClick={(e) => e.target === e.currentTarget && close()}
-        className="team-dialog m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-3xl bg-white p-0 text-ink backdrop:bg-black/70 max-sm:mx-0 max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
+        className="team-dialog m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-3xl bg-white p-0 text-ink backdrop:bg-black/70 max-sm:mx-0 max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
       >
-        <div className="grid max-h-[88dvh] overflow-y-auto sm:grid-cols-[2fr_3fr] sm:overflow-hidden">
-          <div className="relative hidden bg-black sm:block">
-            <Image src={member.photo} alt="" fill sizes="360px" className="object-cover" />
-          </div>
-          <div className="p-6 sm:max-h-[88dvh] sm:min-h-[27rem] sm:overflow-y-auto sm:p-10">
-            <div className="flex items-start gap-4 pr-12">
-              <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-black sm:hidden">
-                <Image src={member.photo} alt="" fill sizes="80px" className="object-cover object-top" />
-              </div>
-              <div>
-                <h3 id={titleId} className="text-2xl leading-tight font-bold text-black sm:text-4xl">
-                  {member.name}
-                  {native}
-                </h3>
-                <p className="mt-1.5 leading-snug font-medium text-primary-700">{member.role}</p>
-              </div>
-            </div>
-            <div className="mt-5 space-y-4 leading-relaxed sm:mt-6">
-              {member.bio.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
+        <div className="max-h-[88dvh] overflow-y-auto p-6 sm:p-10">
+          {/* Takes focus on open, so the profile is read from its title and no button looks pre-selected */}
+          <h3 id={titleId} tabIndex={-1} autoFocus className="pr-12 text-2xl leading-tight font-bold text-black outline-none focus-visible:outline-none sm:text-4xl">
+            {member.name}
+          </h3>
+          <p className="mt-1.5 pr-12 leading-snug font-medium text-primary-700 sm:text-lg">{member.role}</p>
+          <div className="mt-5 space-y-4 border-t border-line pt-5 leading-relaxed sm:mt-6 sm:pt-6 sm:text-[1.0625rem]">
+            {member.bio.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
         </div>
         <button
