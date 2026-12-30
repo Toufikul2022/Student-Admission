@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, BookOpenCheck, Briefcase, Building2, CalendarClock, FileCheck2, Gavel, Info, Lightbulb, RefreshCcw, Send } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Briefcase, Building2, CalendarClock, FileCheck2, Gavel, Info, Lightbulb, RefreshCcw, School, Send } from "lucide-react";
 import { PhotoHero } from "@/components/ui/PhotoHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -42,9 +42,9 @@ function InfoCard({ icon: Icon, title, children }: { icon: typeof Info; title: s
   );
 }
 
-function Section({ id, title, children, grey }: { id: string; title: string; children: ReactNode; grey?: boolean }) {
+function Section({ id, title, children, grey, border }: { id: string; title: string; children: ReactNode; grey?: boolean; border?: boolean }) {
   return (
-    <section aria-labelledby={id} className={grey ? "bg-mist py-12 sm:py-20" : "py-12 sm:py-20"}>
+    <section aria-labelledby={id} className={`${grey ? "bg-mist" : ""} ${border ? "border-t border-line" : ""} py-12 sm:py-20`}>
       <Container className="max-w-5xl">
         <SectionHeading id={id} title={title} underline />
         <div className="prose-guide">{children}</div>
@@ -167,11 +167,25 @@ export default function AdmissionInCanadaPage() {
         alt="University campus in autumn at dusk, with maple trees and a Canadian flag"
         title="Study in Canada and Plan What Comes Next"
         crumbs={[{ name: TITLE, href: PATH }]}
-        cta={{ label: "Explore the guide", href: "#university" }}
+        cta={{ label: "Explore the guide", href: "#introduction" }}
       />
 
+      {/* Introduction */}
+      <section aria-labelledby="introduction" className="py-12 sm:py-20">
+        <Container className="max-w-5xl">
+          <SectionHeading id="introduction" title="Introduction" underline />
+          <div className="prose-guide">
+            <p className="text-lg leading-relaxed sm:text-xl">
+              Planning your education in Canada requires careful consideration of the province, university and study program you choose. Each of
+              these decisions can have influence on your career, post-graduation work permit and eligibility for permanent residence pathways. This
+              guide helps you align your educational goals with your permanent residency plan and make each decision with confidence.
+            </p>
+          </div>
+        </Container>
+      </section>
+
       {/* 1. University choice */}
-      <Section id="university" title="Why Your University Offer Matters">
+      <Section id="university" title="Choosing a Canadian University" grey>
         <UniversitiesTable note="International enrolments by university in 2026" />
         <p>
           An offer from a reputable Canadian university gives you a strong starting point for your study permit application. IRCC
@@ -179,8 +193,21 @@ export default function AdmissionInCanadaPage() {
           and assesses how your chosen program fits your academic background, work experience, and career goals. A well-chosen program
           gives you clear reasons to explain why you want to study in Canada.
         </p>
-        <h3>Build Experience Before You Graduate</h3>
-        <p>
+        <h3 id="before-applying">What You Should Know Before Applying to Canadian Universities</h3>
+        <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
+          <InfoCard icon={School} title="Designated Learning Institution">
+            A DLI is a school that a province or territory has approved to enrol international students. All primary and secondary schools are
+            DLIs. For a college or university, your school must appear on IRCC&apos;s{" "}
+            <Ext href={`${IRCC}/study-canada/study-permit/prepare/designated-learning-institutions-list.html`}>DLI list</Ext>. An offer from any
+            other school cannot support a study permit.
+          </InfoCard>
+          <InfoCard icon={FileCheck2} title="Provincial Attestation PAL/TAL">
+            A PAL/TAL letter is from the province or territory where you plan to study that confirms there&apos;s space for you. It is provided by
+            your designated learning institution (DLI) and is generally required when applying for a study permit. Most applicants need one.
+            Master&apos;s and doctoral students at public DLIs are exempt.
+          </InfoCard>
+        </div>
+        <p className="mt-8">
           A top Canadian university is worth considering for the quality of its programs, access to research, and connections with
           employers. Co-op placements, internships, and research projects give you opportunities to apply what you learn, build practical
           skills, and develop professional references before you graduate. Graduates who took part in work placements were more likely to
@@ -191,7 +218,6 @@ export default function AdmissionInCanadaPage() {
           incomes of <strong>$52,000</strong> with a bachelor&apos;s degree and <strong>$70,000</strong> with a master&apos;s degree in
           2023.
         </p>
-        <h3>How We Help You Choose The Best University</h3>
         <p>
           At CanEdu, we&apos;ll help you choose a reputable university with a program that fits your goals and prepare a clear,
           well-documented study permit application. We&apos;ll help you build a study plan that explains why you chose that university,
@@ -201,9 +227,14 @@ export default function AdmissionInCanadaPage() {
       </Section>
 
       {/* 2. Program and future */}
-      <Section id="program" title="Choose a Program With Your Future in Mind" grey>
+      <Section id="program" title="Choose a Program With Your Future in Mind">
         <FieldsTable note="International graduates by field of study in 2026" />
-        <h3>Work in Canada After Graduation</h3>
+        <p>
+          Eligible fields of study for post-graduation work permits (PGWP) are linked to certain jobs in long-term shortage in Canada and may
+          change based on Canadian labour market needs. International students should therefore consider labour market demand and PGWP
+          eligibility when selecting a study program.
+        </p>
+        <h3>Post-Graduation Work Permit (PGWP)</h3>
         <p>
           If you want to work in Canada after graduation, start planning before you enrol. A{" "}
           <Ext href={`${IRCC}/study-canada/work/after-graduation/eligibility.html`}>post-graduation work permit (PGWP)</Ext> gives eligible
@@ -218,7 +249,6 @@ export default function AdmissionInCanadaPage() {
           science and technology. Each pathway has its own requirements, so it&apos;s worth knowing which jobs your program prepares you for
           and what it takes to enter those careers.
         </p>
-        <h3>Find the Right Field and Province</h3>
         <p>
           At CanEdu, we&apos;ll take the time to understand your background and use our experience with applications to guide you.
           We&apos;ll help you find the fields of study and provinces that best suit your goals, check the PGWP eligibility of the programs
@@ -226,7 +256,7 @@ export default function AdmissionInCanadaPage() {
           look for before choosing a program and which requirements to complete as you approach graduation.
         </p>
 
-        <h3 id="working">Working While You Study</h3>
+        <h3 id="working">Working While Studying</h3>
         <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
           <InfoCard icon={Building2} title="On campus">
             Eligible students can <Ext href={`${IRCC}/study-canada/work/work-on-campus.html`}>work on campus</Ext> without a separate work
@@ -245,7 +275,7 @@ export default function AdmissionInCanadaPage() {
             you studied full time in earlier semesters and meet the other requirements.
           </InfoCard>
         </div>
-        <p className="not-prose mt-6 flex gap-3 rounded-xl border-l-4 border-primary-600 bg-white p-4 text-[0.95rem] leading-relaxed text-ink sm:text-base">
+        <p className="not-prose mt-6 flex gap-3 rounded-xl border-l-4 border-primary-600 bg-white p-4 text-[0.95rem] leading-relaxed text-ink shadow-card sm:text-base">
           <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
           <span>
             <strong>Note:</strong> Before accepting an offer, confirm your school is a{" "}
@@ -263,7 +293,7 @@ export default function AdmissionInCanadaPage() {
       </Section>
 
       {/* 3. Study permit */}
-      <Section id="study-permit" title="Build a Stronger Study Permit Application">
+      <Section id="study-permit" title="Study Permit Application" border>
         <p>
           A <Ext href={`${IRCC}/study-canada/study-permit.html`}>study permit</Ext> is the document Immigration, Refugees and Citizenship
           Canada (IRCC) issues to authorize you to study in Canada. Most students apply before travelling. If your entire course lasts six
@@ -276,14 +306,13 @@ export default function AdmissionInCanadaPage() {
             { name: "Table", content: <CitizenshipTable note="Study permit holders by citizenship in 2026" /> },
           ]}
         />
-        <h3>How IRCC Reviews Your Study Permit Application</h3>
+        <h3>Study Permit Assessment</h3>
         <p>
           A country&apos;s study permit results provide context, but they cannot tell you how IRCC will decide your application. IRCC will
           assess your application on its own merits. An unclear purpose of study, insufficient proof of funds, or concerns about whether
           you&apos;ll leave Canada when your authorized stay ends are grounds for refusal. Missing or inconsistent documents make those
           concerns harder to resolve.
         </p>
-        <h3>A Strong Statement of Purpose Matters</h3>
         <p>
           A strong Statement of Purpose (SOP), also called a study plan, explains why your chosen Canadian program is the right one for you.
           It shows how the program builds on your education, supports your career and offers something specific compared with similar
@@ -297,7 +326,7 @@ export default function AdmissionInCanadaPage() {
           4.9 out of 5 rating from nearly 1,500 reviews.
         </p>
 
-        <h3>Prepare Your Study Permit Application</h3>
+        <h3>Application Requirements</h3>
         <ol className="not-prose mt-6 space-y-4">
           {steps.map((s, i) => (
             <li key={s.title} className="flex gap-3 rounded-2xl border border-line bg-white p-4 sm:gap-4 sm:p-6">
@@ -312,8 +341,7 @@ export default function AdmissionInCanadaPage() {
           ))}
         </ol>
 
-        <h3>From Submission to Arrival</h3>
-        <p>
+        <p className="mt-8">
           Pay the required fees when you apply and watch for messages from IRCC.{" "}
           <Ext href={`${IRCC}/application/check-processing-times.html`}>Processing times</Ext> vary, and requests for additional information
           or checks can affect when you receive a decision.
@@ -331,11 +359,11 @@ export default function AdmissionInCanadaPage() {
 
       {/* 4. FAQ */}
       <div className="border-t border-line bg-mist">
-        <Faq faqs={faqs} title="Questions Students Often Ask" id="admission-faq" />
+        <Faq faqs={faqs} title="Frequently Asked Questions" id="admission-faq" />
       </div>
 
       {/* 5. Refusal */}
-      <Section id="refusal" title="If Your Study Permit Is Refused">
+      <Section id="refusal" title="Study Permit Refusals">
         <p>
           Read the refusal letter and any{" "}
           <Ext href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/officer-decision-notes.html">

@@ -99,7 +99,7 @@ const FIELDS: [ReactNode, number, number, string, 0 | 1 | 2 | 3][] = [
 export function UniversitiesTable({ note }: { note?: string }) {
   return (
     <DataTable
-      title="Canada’s top universities by international enrolment"
+      title="International Student Enrollment by University"
       mobile="fit"
       headers={["University", "Province", "Enrolments"]}
       note={note}
@@ -116,7 +116,7 @@ export function UniversitiesTable({ note }: { note?: string }) {
 export function FieldsTable({ note }: { note?: string }) {
   return (
     <DataTable
-      title="International graduates by field"
+      title="International Graduates by Field of Study"
       mobile="fit"
       headers={["Field of study", "Men", "Women"]}
       note={note}

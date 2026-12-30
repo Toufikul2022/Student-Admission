@@ -102,7 +102,7 @@ const LABEL =
 export function StudyPermitSharesChart({ caption }: { caption?: string }) {
   return (
     <figure className="not-prose my-10">
-      <h4 className="text-center text-xl leading-snug font-bold text-ink sm:text-3xl">Study Permit Shares by Citizenship</h4>
+      <h4 className="text-center text-xl leading-snug font-bold text-ink sm:text-3xl">Study Permits by Citizenship</h4>
       <p className="mt-1 text-center text-sm text-slate">Top 15 countries of citizenship, share of total study permits</p>
       <svg
         viewBox={`0 0 360 ${MOBILE_H}`}
