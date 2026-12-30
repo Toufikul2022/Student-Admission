@@ -2,8 +2,9 @@ import { BookOpenCheck, Briefcase, Building2, CalendarClock, FileCheck2, Gavel, 
 import { PhotoHero } from "@/components/ui/PhotoHero";
 import { Container } from "@/components/ui/Container";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
-import { BlackPanel, BODY, Ext, GuideFaq, H2, H3, LINKS, Note, SECTION, SplitHead, Steps, Topics } from "@/components/guide/kit";
+import { BlackPanel, BODY, Ext, GuideFaq, H2, H3, LINKS, Note, ReadMore, SECTION, SplitHead, Steps, Topics } from "@/components/guide/kit";
 import { Button } from "@/components/ui/Button";
+import { PhoneShowMore } from "@/components/ui/PhoneShowMore";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -160,8 +161,10 @@ export default function AdmissionInCanadaPage() {
             Choosing a Canadian University
           </h2>
           <div className="mt-6 grid gap-8 sm:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-            <div className="[&>figure]:my-0">
-              <UniversitiesTable note="International enrolments by university in 2026" />
+            <div className="[&_figure]:my-0">
+              <PhoneShowMore rows={8} label="Show all 15 universities">
+          <UniversitiesTable note="International enrolments by university in 2026" />
+        </PhoneShowMore>
             </div>
             <div>
               <p className={`leading-relaxed text-black sm:text-xl sm:leading-relaxed ${LINKS}`}>
@@ -183,7 +186,8 @@ export default function AdmissionInCanadaPage() {
               />
             </div>
           </div>
-          <div className="mt-6 grid gap-4 border-t-2 border-black pt-6 sm:mt-14 sm:pt-10 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-6 border-t-2 border-black pt-6 sm:mt-14 sm:pt-10">
+            <ReadMore id="more-university" label="Experience and graduate incomes" className="grid gap-4 lg:grid-cols-2 lg:gap-16">
             <p className={BODY}>
               A top Canadian university is worth considering for the quality of its programs, access to research, and connections with
               employers. Co-op placements, internships, and research projects give you opportunities to apply what you learn, build practical
@@ -195,6 +199,7 @@ export default function AdmissionInCanadaPage() {
               incomes of <strong>$52,000</strong> with a bachelor&apos;s degree and <strong>$70,000</strong> with a master&apos;s degree in
               2023.
             </p>
+          </ReadMore>
           </div>
           <div className="mt-8 grid gap-3 rounded-2xl bg-primary-700 p-5 text-white sm:mt-14 sm:rounded-[2rem] sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
             <p className="font-display text-xl leading-snug font-semibold text-pretty sm:text-[1.75rem]">
@@ -214,7 +219,7 @@ export default function AdmissionInCanadaPage() {
             Choose a Program With Your Future in Mind
           </h2>
           <div className="mt-6 grid gap-8 sm:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div className="lg:order-2 [&>figure]:my-0">
+            <div className="lg:order-2 [&_figure]:my-0">
               <FieldsTable note="International graduates by field of study in 2026" />
             </div>
             <div>
@@ -307,7 +312,7 @@ export default function AdmissionInCanadaPage() {
                 concerns harder to resolve.
               </p>
             </div>
-            <div className={`space-y-4 ${BODY} ${LINKS}`}>
+            <ReadMore id="more-sop" label="Your Statement of Purpose" className={`space-y-4 ${BODY} ${LINKS}`}>
               <p>
               A strong Statement of Purpose (SOP), also called a study plan, explains why your chosen Canadian program is the right one for you.
               It shows how the program builds on your education, supports your career and offers something specific compared with similar
@@ -320,7 +325,7 @@ export default function AdmissionInCanadaPage() {
               inconsistencies before you submit. We&apos;ve helped many clients secure approval for their Canadian study permits and earned a
               4.9 out of 5 rating from nearly 1,500 reviews.
             </p>
-            </div>
+            </ReadMore>
           </div>
         </Container>
       </section>
@@ -330,7 +335,8 @@ export default function AdmissionInCanadaPage() {
           Application Requirements
         </h2>
         <Steps id="requirement" steps={steps} dark />
-        <div className="mt-6 grid gap-4 leading-relaxed text-white/90 sm:mt-12 sm:text-[1.0625rem] lg:grid-cols-2 lg:gap-16 [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
+        <div className="mt-6 sm:mt-12">
+            <ReadMore id="more-after" label="After you apply" dark className="grid gap-4 leading-relaxed text-white/90 sm:text-[1.0625rem] lg:grid-cols-2 lg:gap-16 [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
           <p>
               Pay the required fees when you apply and watch for messages from IRCC.{" "}
               <Ext href={`${IRCC}/application/check-processing-times.html`}>Processing times</Ext> vary, and requests for additional information
@@ -345,7 +351,8 @@ export default function AdmissionInCanadaPage() {
               <Ext href={`${IRCC}/study-canada/study-permit/prepare-arrival.html`}>travel documents</Ext> so the border officer can confirm you
               meet the entry requirements and issue your study permit.
             </p>
-        </div>
+        </ReadMore>
+          </div>
       </BlackPanel>
 
       {/* 4. FAQ */}

@@ -15,10 +15,11 @@ import { PhotoHero } from "@/components/ui/PhotoHero";
 import { Container } from "@/components/ui/Container";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
 import { DataTable } from "@/components/charts/DataTables";
-import { BlackPanel, BODY, Ext, GuideFaq, H2, Note, PlanPanel, SECTION, SplitHead, Steps } from "@/components/guide/kit";
+import { BlackPanel, BODY, Ext, GuideFaq, H2, Note, PlanPanel, ReadMore, SECTION, SplitHead, Steps } from "@/components/guide/kit";
 import { PROVINCE_MAP } from "@/components/guide/province-map";
 import { ProvinceExplorer } from "@/components/guide/ProvinceExplorer";
 import { GuideContentsButton } from "@/components/ui/GuideContentsButton";
+import { PhoneShowMore } from "@/components/ui/PhoneShowMore";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -421,12 +422,14 @@ export default function BestProvinceForStudentPrPage() {
             <p className="text-[1.0625rem] leading-relaxed text-pretty text-ink sm:text-xl sm:leading-relaxed">
               If your long-term goal is permanent residence (PR), it is important to choose a province where your education can lead to meaningful employment. The province, university and study program you choose can affect your career opportunities, the cost of your education and your ability to gain Canadian work experience after graduation.
             </p>
+            <ReadMore id="more-workforce" label="How workforce needs differ">
             <p className={BODY}>
               Canada welcomes international students across the country, but each province has different workforce needs. Some need more
               health care professionals and early childhood educators, while others have a greater need for workers in agriculture,
               manufacturing, construction, energy or skilled trades. Choosing a program that prepares you for these jobs can help you build a
               career and may support your future immigration plans.
             </p>
+            </ReadMore>
           </div>
         </Container>
       </section>
@@ -445,7 +448,7 @@ export default function BestProvinceForStudentPrPage() {
                 while larger provinces may have more employers and a wider range of careers.
               </p>
             </div>
-            <div className={`space-y-4 ${BODY}`}>
+            <ReadMore id="more-choice" label="Job outlooks and PGWP eligibility" className={`space-y-4 ${BODY}`}>
               <p>
               Employment and Social Development Canada’s Canadian Occupational Projection System identifies occupations that may face shortages
               in the coming years. Government of Canada Job Bank also provides job outlooks by occupation and region. Use these resources to see
@@ -457,7 +460,7 @@ export default function BestProvinceForStudentPrPage() {
               (IRCC), some programs must meet a field-of-study requirement. Graduates of bachelor’s, master’s and doctoral degree programs are
               exempt from that specific requirement, but they must still meet the other requirements.
             </p>
-            </div>
+            </ReadMore>
           </div>
           <p className="mt-7 rounded-2xl bg-primary-700 p-5 leading-relaxed text-white sm:mt-14 sm:rounded-[2rem] sm:p-10 sm:text-xl sm:leading-relaxed lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-14">
             <strong className="block font-display text-[1.5rem] leading-tight font-bold text-balance max-lg:mb-2 sm:text-4xl">
@@ -521,8 +524,9 @@ export default function BestProvinceForStudentPrPage() {
           <h2 id="pnp" className={`${H2} text-black`}>
             Provincial Nomination by Province
           </h2>
-          <div className="mt-6 sm:mt-12 [&>figure]:my-0">
-        <DataTable
+          <div className="mt-6 sm:mt-12 [&_figure]:my-0">
+        <PhoneShowMore rows={4} label="Show all 9 provinces">
+          <DataTable
           label="Study permit holders and provincial nomination (PNP) allocation by province"
           mobile="stack-grid"
           mobileLabels={["Province", "Study permits", "PNP allocation", "PNP %"]}
@@ -537,6 +541,7 @@ export default function BestProvinceForStudentPrPage() {
             };
           })}
         />
+        </PhoneShowMore>
           </div>
           <div className="mt-6 sm:mt-10">
             <Note>
@@ -550,7 +555,7 @@ export default function BestProvinceForStudentPrPage() {
               skills and work experience needed to contribute to their economies and who intend to live in the respective province or territory.
               Each province has its own eligibility requirements, immigration priorities and annual nomination limits.
             </p>
-            <div className={`space-y-4 ${BODY}`}>
+            <ReadMore id="more-pnp" label="More about provincial nomination" className={`space-y-4 ${BODY}`}>
               <p>
               According to Canada&apos;s 2027–2029 Immigration Levels Plan, the federal government has set an annual admission target of 95,000
               permanent residents under the Provincial Nominee Program for each of the three years.
@@ -569,7 +574,7 @@ export default function BestProvinceForStudentPrPage() {
               Students should select a province where their educational qualifications can meet local workforce needs, allowing them to develop
               relevant skills, gain Canadian work experience and potentially qualify for permanent residence in the future.
             </p>
-            </div>
+            </ReadMore>
           </div>
         </Container>
       </section>

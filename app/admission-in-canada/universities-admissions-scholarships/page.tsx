@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BadgeCheck, BriefcaseBusiness, CalendarClock, FlaskConical, Info, Users } from "lucide-react";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
+import { ReadMore } from "@/components/guide/kit";
 import { PROVINCE_MAP } from "@/components/guide/province-map";
 import { ProvinceExplorer } from "@/components/guide/ProvinceExplorer";
 import { MapleLeaf } from "@/components/home/MapleLeaf";
@@ -48,39 +49,6 @@ function Note({ children }: { children: ReactNode }) {
       <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
       <span>{children}</span>
     </p>
-  );
-}
-
-/** Phones: supporting paragraphs open on tap. Larger screens: always shown, no button. */
-function ReadMore({
-  id,
-  label,
-  className = "",
-  dark = false,
-  children,
-}: {
-  id: string;
-  label: string;
-  className?: string;
-  dark?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <div className={`max-sm:rounded-2xl max-sm:border max-sm:p-5 ${dark ? "max-sm:border-white/30" : "max-sm:border-line max-sm:bg-white"}`}>
-      <PhoneDisclosure
-        titleId={id}
-        dark={dark}
-        headerClassName="sm:hidden"
-        header={
-          <p id={id} className={`font-semibold ${dark ? "text-white" : "text-black"}`}>
-            {label}
-          </p>
-        }
-        panelClassName={`leading-relaxed max-sm:mt-4 ${className}`}
-      >
-        {children}
-      </PhoneDisclosure>
-    </div>
   );
 }
 

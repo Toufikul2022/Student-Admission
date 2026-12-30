@@ -378,3 +378,10 @@ html:has(.team-dialog[open]) { overflow: hidden; }
 }
 /* Province explorer: each panel eases in when it is chosen */
 .province-panel:not([hidden]) { animation: team-dialog 260ms ease-out; }
+/* Long tables on phones: first rows only until "Show all" is tapped (components/ui/PhoneShowMore.tsx) */
+@media (max-width: 639.98px) {
+  .phone-limit-3 tbody tr:nth-child(n + 4),
+  .phone-limit-4 tbody tr:nth-child(n + 5),
+  .phone-limit-8 tbody tr:nth-child(n + 9) { display: none !important; }
+  .data-table:focus { outline: none; }
+}

@@ -29,6 +29,39 @@ export function Ext({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+/** Phones: supporting paragraphs open on tap. Larger screens: always shown, no button. */
+export function ReadMore({
+  id,
+  label,
+  className = "",
+  dark = false,
+  children,
+}: {
+  id: string;
+  label: string;
+  className?: string;
+  dark?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`max-sm:rounded-2xl max-sm:border max-sm:p-5 ${dark ? "max-sm:border-white/30" : "max-sm:border-line max-sm:bg-white"}`}>
+      <PhoneDisclosure
+        titleId={id}
+        dark={dark}
+        headerClassName="sm:hidden"
+        header={
+          <p id={id} className={`font-semibold ${dark ? "text-white" : "text-black"}`}>
+            {label}
+          </p>
+        }
+        panelClassName={`leading-relaxed max-sm:mt-4 ${className}`}
+      >
+        {children}
+      </PhoneDisclosure>
+    </div>
+  );
+}
+
 /** Section title on the left, its opening text on the right. */
 export function SplitHead({ id, title, dark = false, children }: { id: string; title: string; dark?: boolean; children?: ReactNode }) {
   return (
@@ -143,7 +176,9 @@ export function PlanPanel({ title, lead, children }: { title: string; lead: Reac
         </h2>
         <div className="mt-5 grid gap-5 sm:mt-10 lg:grid-cols-2 lg:gap-16">
           <p className="font-display text-xl leading-snug font-semibold text-pretty sm:text-[1.75rem]">{lead}</p>
-          <div className={`space-y-4 leading-relaxed text-white/90 sm:text-[1.0625rem] ${LINKS_DARK}`}>{children}</div>
+          <ReadMore id="more-plan" label="How CanEdu helps" dark className={`space-y-4 text-white/90 sm:text-[1.0625rem] ${LINKS_DARK}`}>
+            {children}
+          </ReadMore>
         </div>
         <Button href="/contact" variant="white" size="lg" className="mt-8 w-full sm:mt-12 sm:w-auto">
           Speak to an Advisor

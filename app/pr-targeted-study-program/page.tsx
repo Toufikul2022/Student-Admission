@@ -3,8 +3,9 @@ import { PhotoHero } from "@/components/ui/PhotoHero";
 import { Container } from "@/components/ui/Container";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
 import { DataTable } from "@/components/charts/DataTables";
-import { BlackPanel, BODY, Ext, GuideFaq, H2, H3, Note, PlanPanel, SECTION, SplitHead, Steps } from "@/components/guide/kit";
+import { BlackPanel, BODY, Ext, GuideFaq, H2, H3, Note, PlanPanel, ReadMore, SECTION, SplitHead, Steps } from "@/components/guide/kit";
 import { GuideContentsButton } from "@/components/ui/GuideContentsButton";
+import { PhoneShowMore } from "@/components/ui/PhoneShowMore";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -158,12 +159,14 @@ export default function PrTargetedStudyProgramPage() {
             <p className="text-[1.0625rem] leading-relaxed text-pretty text-ink sm:text-xl sm:leading-relaxed">
               Students should consider the program&apos;s length, career opportunities, occupational requirements and the labour market needs of the province where they intend to study and work in Canada. A program aligned with Canada&apos;s workforce needs can help graduates develop in-demand skills, secure relevant employment and establish a stronger foundation for future permanent residence pathways.
             </p>
+            <ReadMore id="more-pr" label="What permanent residence means">
             <p className={BODY}>
               Permanent residence (PR) is an immigration status that allows individuals who are not Canadian citizens to
               live and work in Canada permanently. Your choice of field of study can influence whether you qualify for a
               post-graduation work permit (PGWP), which occupations you can enter after graduation and whether your future
               work experience meets the requirements of federal or provincial immigration programs.
             </p>
+            </ReadMore>
           </div>
           <p className="mt-8 border-t-2 border-primary-600 pt-5 leading-relaxed text-ink sm:mt-14 sm:pt-8 sm:text-xl sm:leading-relaxed lg:grid lg:grid-cols-2 lg:gap-16">
             <strong className="block font-display text-[1.5rem] leading-tight font-bold text-balance text-primary-700 max-lg:mb-2 sm:text-4xl">
@@ -258,7 +261,8 @@ export default function PrTargetedStudyProgramPage() {
       {/* Cost and pay examples */}
       <section aria-label="Program examples" className="pt-2 pb-10 sm:pb-20 lg:pb-28">
         <Container>
-        <DataTable
+        <PhoneShowMore className="max-sm:mb-8 max-sm:[&_figure]:mb-0" rows={3} label="Show all 5 programs">
+          <DataTable
           label="Program examples with annual tuition, PGWP length and post-graduation salary"
           mobile="stack-grid"
           mobileLabels={["Program", "Annual tuition", "PGWP length", "Post-graduation salary (CAD)"]}
@@ -271,6 +275,7 @@ export default function PrTargetedStudyProgramPage() {
             ["Practical nursing (2-year public)", "$25,000", "Up to 3 years", "$80,000"],
           ].map((r, i) => ({ color: COLORS[i], cells: r, bold: [false, false, false, false], numeric: [false, true, false, true] }))}
         />
+        </PhoneShowMore>
         <Note>
               <strong>Note:</strong> Illustrative figures retained from the original chart; they are not verified current
               tuition rates or typical salaries. Actual pay varies by occupation, region, experience and licensing. Check fees
@@ -311,7 +316,8 @@ export default function PrTargetedStudyProgramPage() {
               ))}
             </dl>
           </figure>
-          <div className="mt-8 grid gap-4 sm:mt-14 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-8 sm:mt-14">
+            <ReadMore id="more-fields" label="Popularity and PGWP rules" className="grid gap-4 lg:grid-cols-2 lg:gap-16">
             <p className={BODY}>
               Business and technology programs appeal to students seeking transferable qualifications across industries, while
               health care, education and the skilled trades attract students interested in more specialized careers. Career
@@ -325,8 +331,10 @@ export default function PrTargetedStudyProgramPage() {
               IRCC links eligible fields to occupations facing long-term shortages. The eligible list is frozen for 2026;
               students should check the current list when submitting their study permit or PGWP application.
             </p>
+          </ReadMore>
           </div>
-        <DataTable
+        <PhoneShowMore className="max-sm:mb-8 max-sm:[&_figure]:mb-0" rows={3} label="Show all 10 fields">
+          <DataTable
           title="Study Programs Connected to Priority Occupations and Labour Market Needs"
           mobile="stack"
           headers={["Field / program examples", "Potential careers", "Future PR consideration"]}
@@ -343,6 +351,7 @@ export default function PrTargetedStudyProgramPage() {
             ["Agricultural technology, food production, aviation and transport", "Employment in agriculture, food production, aviation or transport", "Selected provincial or federal pathways, depending on occupation"],
           ].map((r, i) => ({ color: COLORS[i], cells: r, bold: [false, false, false], numeric: [false, false, false] }))}
         />
+        </PhoneShowMore>
           <p className="max-w-[80ch] leading-relaxed font-medium text-black sm:text-lg">
             Health care, social services, education, skilled trades and selected engineering and technology occupations are
             particularly relevant to international students because of Canada&apos;s long-term labour market needs.
@@ -375,7 +384,8 @@ export default function PrTargetedStudyProgramPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-7 grid gap-4 sm:mt-12 lg:grid-cols-2 lg:gap-16">
+          <div className="mt-7 sm:mt-12">
+            <ReadMore id="more-outlook" label="What this means for your choice" className="grid gap-4 lg:grid-cols-2 lg:gap-16">
             <p className={BODY}>
               For international students, these projections provide valuable guidance when choosing a field of study.
               Selecting a program that aligns with Canada&apos;s long-term workforce needs may improve employment prospects
@@ -389,6 +399,7 @@ export default function PrTargetedStudyProgramPage() {
               experience for potential permanent residence pathways. However, immigration requirements and labour market
               conditions may change during their studies.
             </p>
+          </ReadMore>
           </div>
         </Container>
       </section>
