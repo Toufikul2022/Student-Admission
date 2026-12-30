@@ -15,7 +15,7 @@ export function Faq({
   id?: string;
 }) {
   return (
-    <section aria-labelledby={`${id}-title`} className="py-16 sm:py-20">
+    <section aria-labelledby={`${id}-title`} className="py-12 sm:py-20">
       <Container className="max-w-4xl">
         <SectionHeading id={`${id}-title`} eyebrow="FAQ" title={title} align="center" />
         <Accordion items={faqs.map((f, i) => ({ id: `${id}-${i}`, title: f.q, content: <p>{f.a}</p> }))} />

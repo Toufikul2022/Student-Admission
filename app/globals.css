@@ -251,8 +251,11 @@ h3 {
 /* Phone layouts for DataTable (mobile="fit" | "stack") */
 @media (max-width: 640px) {
   .data-table--fit { min-width: 0; font-size: 14px; }
-  .data-table--fit thead th { font-size: 14px; padding: 12px 10px 18px; }
-  .data-table--fit tbody td, .data-table--fit tbody th { padding: 10px 12px; }
+  .data-table--fit thead th { font-size: 13px; padding: 12px 6px 18px; line-height: 1.25; }
+  .data-table--fit tbody td, .data-table--fit tbody th { padding: 10px 10px; }
+  .data-table--fit tbody th { padding-left: 12px; }
+  /* three-column tables: give the name column most of the width */
+  .data-table--fit:has(thead th:nth-child(3)) tbody th { width: 62%; }
 
   .data-table-wrap--stack { overflow: visible; box-shadow: none; background: transparent; border-radius: 0; }
   .data-table--stack, .data-table--stack tbody, .data-table--stack tr, .data-table--stack th, .data-table--stack td { display: block; }

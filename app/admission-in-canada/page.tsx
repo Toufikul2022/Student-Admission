@@ -9,6 +9,7 @@ import { LeadFormSection } from "@/components/forms/LeadFormSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { GuideContentsButton } from "@/components/ui/GuideContentsButton";
 import { StudyPermitSharesChart } from "@/components/charts/StudyPermitSharesChart";
 import { CitizenshipTable, FieldsTable, UniversitiesTable } from "@/components/charts/DataTables";
 import { ViewTabs } from "@/components/charts/ViewTabs";
@@ -420,6 +421,19 @@ export default function AdmissionInCanadaPage() {
         </Container>
       </section>
 
+      <GuideContentsButton
+        watchId="introduction"
+        items={[
+          ["introduction", "Introduction"],
+          ["university", "Choosing a Canadian University"],
+          ["before-applying", "What You Should Know Before Applying"],
+          ["program", "Choose a Program With Your Future in Mind"],
+          ["working", "Working While Studying"],
+          ["study-permit", "Study Permit Application"],
+          ["admission-faq-title", "Frequently Asked Questions"],
+          ["refusal", "Study Permit Refusals"],
+        ]}
+      />
       <LeadFormSection />
     </>
   );

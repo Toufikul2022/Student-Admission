@@ -26,7 +26,7 @@ export function DataTable({
   label?: string;
   /** Phone layout (under 640px): "stack" turns each row into a labelled card, "fit" drops the sideways scroll. Default: scroll sideways. */
   mobile?: "stack" | "stack-grid" | "fit";
-  /** Shorter column names for the phone card labels (stack modes); defaults to headers */
+  /** Shorter column names on phones: card labels in stack modes, column headings in "fit" mode; defaults to headers */
   mobileLabels?: string[];
 }) {
   return (
@@ -39,7 +39,16 @@ export function DataTable({
             <tr>
               {headers.map((h, i) => (
                 <th key={h} scope="col" style={{ "--u": UNDERLINES[i] } as CSSProperties}>
-                  {h}
+                  {mobile === "fit" && mobileLabels?.[i] && mobileLabels[i] !== h ? (
+                    <>
+                      <span aria-hidden="true" className="sm:hidden">
+                        {mobileLabels[i]}
+                      </span>
+                      <span className="sr-only sm:not-sr-only">{h}</span>
+                    </>
+                  ) : (
+                    h
+                  )}
                 </th>
               ))}
             </tr>
@@ -102,10 +111,21 @@ export function UniversitiesTable({ note }: { note?: string }) {
       title="International Student Enrollment by University"
       mobile="fit"
       headers={["University", "Province", "Enrolments"]}
+      mobileLabels={["University", "Prov.", "Enrolments"]}
       note={note}
       rows={UNIVERSITIES.map(([name, prov, n, code, bold]) => ({
         color: P[code],
-        cells: [name, prov, fmt(n)],
+        // Phones show the province code so university names have room; screen readers get the full name
+        cells: [
+          name,
+          <span key="p">
+            <span aria-hidden="true" className="font-semibold sm:hidden">
+              {code}
+            </span>
+            <span className="sr-only sm:not-sr-only">{prov}</span>
+          </span>,
+          fmt(n),
+        ],
         bold: [false, false, !!bold],
         numeric: [false, false, true],
       }))}
