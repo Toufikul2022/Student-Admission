@@ -338,17 +338,17 @@ export function HomeInstitutions() {
         </div>
         <ul className="mt-6 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {qualifications.map((q, i) => (
-            <li key={q.title} className="flex flex-col rounded-2xl border border-line border-t-4 bg-white p-5 sm:p-6" style={{ borderTopColor: COLORS[i] }}>
+            <li key={q.title} className="flex flex-col rounded-2xl border border-line border-t-4 bg-white p-4 sm:p-6" style={{ borderTopColor: COLORS[i] }}>
               <div className="flex items-center gap-3">
                 <q.icon aria-hidden="true" className="size-7 shrink-0 text-primary-600" strokeWidth={1.75} />
                 <h3 className="text-lg leading-snug font-bold text-ink">{q.title}</h3>
               </div>
               {q.length && (
-                <p className="mt-3">
+                <p className="mt-2.5 sm:mt-3">
                   <span className="inline-flex rounded-full bg-primary-50 px-3 py-1 text-sm font-semibold text-primary-700">{q.length}</span>
                 </p>
               )}
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/80 sm:text-base">{q.body}</p>
+              <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink/80 sm:mt-3 sm:text-base">{q.body}</p>
             </li>
           ))}
         </ul>
@@ -405,7 +405,7 @@ export function HomeStudyPermit() {
             Obtaining admission to a Canadian university or college does not automatically guarantee study permit approval.
           </p>
         </div>
-        <div className="mt-6 rounded-2xl border border-primary-600/20 bg-white p-5 text-ink sm:p-7">
+        <div className="mt-6 rounded-2xl border border-primary-600/20 bg-white p-4 text-ink sm:p-7">
           <p className="font-bold">To qualify for a Canadian study permit, applicants must meet the following eligibility requirements:</p>
           <div className="mt-4 text-[0.95rem] leading-relaxed sm:text-base">
             <Checklist
@@ -421,7 +421,7 @@ export function HomeStudyPermit() {
         </div>
         <div className="mt-6 grid gap-4 sm:gap-5 lg:grid-cols-3">
           {blocks.map((b) => (
-            <div key={b.title} className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <div key={b.title} className="rounded-2xl border border-line bg-white p-4 sm:p-6">
               <b.icon aria-hidden="true" className="size-7 text-primary-600" strokeWidth={1.75} />
               <h3 className="mt-3 text-lg leading-snug font-bold text-ink">{b.title}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-ink/80 sm:text-base">{b.body}</p>
@@ -446,8 +446,8 @@ export function HomeSop() {
           </p>
           <p>IRCC specifically instructs applicants:</p>
         </div>
-        <blockquote className="mt-5 flex gap-3 rounded-2xl bg-mist p-5 text-lg leading-relaxed font-medium text-ink sm:p-6 sm:text-xl">
-          <Quote aria-hidden="true" className="size-7 shrink-0 text-primary-600" />
+        <blockquote className="mt-5 flex gap-3 rounded-2xl bg-mist p-4 text-[1.05rem] leading-relaxed font-medium text-ink sm:p-6 sm:text-xl">
+          <Quote aria-hidden="true" className="size-6 shrink-0 text-primary-600 sm:size-7" />
           <p>You must explain why you want to study in Canada, and that you understand your responsibilities as an international student in Canada.</p>
         </blockquote>
         <div className="prose-guide mt-6">
@@ -456,9 +456,10 @@ export function HomeSop() {
             following questions:
           </p>
         </div>
-        <ol className="mt-5 grid gap-3 md:grid-cols-2">
+        {/* Phones: one list with dividers; tablets and up: two columns of cards */}
+        <ol className="mt-5 divide-y divide-line overflow-hidden rounded-xl border border-line bg-white md:grid md:grid-cols-2 md:gap-3 md:divide-y-0 md:overflow-visible md:rounded-none md:border-0 md:bg-transparent">
           {sopQuestions.map((q, i) => (
-            <li key={q} className="flex gap-3 rounded-xl border border-line bg-white p-4 text-[0.95rem] leading-relaxed text-ink sm:text-base">
+            <li key={q} className="flex gap-3 px-4 py-3.5 text-[0.95rem] leading-relaxed text-ink sm:text-base md:rounded-xl md:border md:border-line md:bg-white md:p-4">
               <HelpCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary-600" />
               <span>
                 <span className="sr-only">{i + 1}. </span>
@@ -493,7 +494,7 @@ export function HomeSop() {
               immigration history and temporary residence requirements.
             </p>
           </div>
-          <div className="mt-6 rounded-2xl bg-white p-5 text-ink sm:p-6">
+          <div className="mt-6 rounded-2xl bg-white p-4 text-ink sm:p-6">
             <p className="font-bold">Through A&amp;M Canadian Immigration Law Corporation, students can receive assistance with:</p>
             <div className="mt-4 text-[0.95rem] leading-relaxed sm:text-base">
               <Checklist items={legalHelp} />

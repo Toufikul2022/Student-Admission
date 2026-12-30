@@ -16,7 +16,9 @@ export function GuideContentsButton({ items, watchId }: { items: [id: string, la
   useEffect(() => {
     const target = document.getElementById(watchId);
     if (!target) return;
-    const io = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0));
+    // The root is stretched far below the screen, so the target only stops intersecting once it is
+    // above the top edge. That state change fires even when a link jumps straight past the target.
+    const io = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting), { rootMargin: "0px 0px 100000px 0px" });
     io.observe(target);
     return () => io.disconnect();
   }, [watchId]);
