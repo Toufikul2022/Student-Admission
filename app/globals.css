@@ -323,3 +323,18 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .hero-word, .hero-cta, .hero-bar { opacity: 1; animation: none; transform: none; filter: none; }
 }
+
+/* Home page: blocks ease up as they scroll into view (CSS only; skipped where unsupported or motion is reduced) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0.25; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}

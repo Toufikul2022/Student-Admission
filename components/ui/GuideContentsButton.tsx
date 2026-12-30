@@ -10,7 +10,9 @@ import { BookOpenCheck, X } from "lucide-react";
  */
 export function GuideContentsButton({ items, watchId }: { items: [id: string, label: string][]; watchId: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [past, setPast] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
+  const visible = past && !atFooter;
 
   // Show the button only after the inline contents list has scrolled out of view
   useEffect(() => {
@@ -18,9 +20,16 @@ export function GuideContentsButton({ items, watchId }: { items: [id: string, la
     if (!target) return;
     // The root is stretched far below the screen, so the target only stops intersecting once it is
     // above the top edge. That state change fires even when a link jumps straight past the target.
-    const io = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting), { rootMargin: "0px 0px 100000px 0px" });
+    const io = new IntersectionObserver(([entry]) => setPast(!entry.isIntersecting), { rootMargin: "0px 0px 100000px 0px" });
     io.observe(target);
-    return () => io.disconnect();
+    // Step aside at the footer so the button never covers its links
+    const footer = document.querySelector("body footer:last-of-type");
+    const footerIo = new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting));
+    if (footer) footerIo.observe(footer);
+    return () => {
+      io.disconnect();
+      footerIo.disconnect();
+    };
   }, [watchId]);
 
   const close = () => dialogRef.current?.close();

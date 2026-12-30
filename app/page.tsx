@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { Faq } from "@/components/home/Faq";
 import {
   HomeClosing,
+  HomeFaq,
   HomeInstitutions,
   HomeIntro,
   HomeJourney,
   HomeSop,
   HomeStudyPermit,
-  homeGuideFaqs,
 } from "@/components/home/HomeGuide";
 import { LeadFormSection } from "@/components/forms/LeadFormSection";
 import { GuideContentsButton } from "@/components/ui/GuideContentsButton";
@@ -32,9 +31,7 @@ export default function HomePage() {
       <HomeInstitutions />
       <HomeStudyPermit />
       <HomeSop />
-      <div className="border-t border-line bg-mist">
-        <Faq faqs={homeGuideFaqs} title="Frequently Asked Questions" id="home-faq" />
-      </div>
+      <HomeFaq />
       <HomeClosing />
       <GuideContentsButton
         watchId="journey"
