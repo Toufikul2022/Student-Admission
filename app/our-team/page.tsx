@@ -33,52 +33,55 @@ export default function OurTeamPage() {
   const link = "font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-800";
   return (
     <>
-      {/* Opening: Dr. Abrar's studio portrait fades into the black page */}
-      <section aria-labelledby="lead" className="relative isolate overflow-hidden bg-black text-white">
-        <Container className="relative lg:flex lg:min-h-[46rem] lg:flex-col lg:py-16">
-          <div className="relative z-10 pt-6 sm:pt-14 lg:pt-0">
-            <div className="mb-4 sm:mb-6 [&_a]:text-white/80 [&_a:hover]:text-white [&_span[aria-current]]:text-white [&_svg]:text-white/60">
-              <Breadcrumbs items={[{ name: "Our Team", href: PATH }]} />
+      <section className="relative isolate overflow-hidden bg-black text-white">
+        <MapleLeaf className="absolute -top-10 -right-36 -z-10 w-72 rotate-12 text-primary-600 sm:-top-24 sm:-right-24 sm:w-[32rem] lg:-top-44 lg:right-[4%] lg:w-[38rem]" />
+        <Container className="py-12 sm:py-20 lg:py-28">
+          <div className="mb-6 sm:mb-8 [&_a]:text-white/80 [&_a:hover]:text-white [&_span[aria-current]]:text-white [&_svg]:text-white/60">
+            <Breadcrumbs items={[{ name: "Our Team", href: PATH }]} />
+          </div>
+          <span aria-hidden="true" className="hero-bar block h-1 w-12 rounded-full bg-primary-500" />
+          <h1 className="hero-word mt-5 text-5xl leading-none font-bold tracking-[-0.02em] sm:text-7xl lg:text-8xl">Our Team</h1>
+        </Container>
+      </section>
+
+      {/* Dr. Abrar */}
+      <section aria-labelledby="lead" className="py-10 sm:py-20 lg:py-28">
+        <Container className="grid gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="relative aspect-square overflow-hidden rounded-2xl bg-black sm:aspect-[4/3] sm:rounded-[2rem] lg:aspect-[4/5]">
+              <Image
+                src={lead.photo}
+                alt={`Portrait of ${lead.name}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 900px, 150vw"
+                className="object-cover object-[53%_top]"
+              />
             </div>
-            <span aria-hidden="true" className="hero-bar block h-1 w-12 rounded-full bg-primary-500" />
-            <h1 className="hero-word mt-4 text-3xl leading-none font-bold sm:text-4xl">Our Team</h1>
           </div>
-
-          <div className="team-portrait relative -mx-4 -mt-16 aspect-[6/5] sm:-mx-6 sm:mt-2 sm:aspect-[3/2] lg:absolute lg:inset-y-0 lg:left-[38%] lg:-z-10 lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-[56rem] xl:w-[62rem]">
-            <Image src={lead.photo} alt={`Portrait of ${lead.name}`} fill priority sizes="(min-width: 1024px) 1110px, 100vw" className="object-cover object-[46%_top] sm:object-[52%_top]" />
-          </div>
-
-          <div className="relative -mt-20 pb-9 sm:-mt-20 sm:pb-16 lg:mt-auto lg:max-w-[36rem] lg:pb-0">
-            <h2 id="lead" className="hero-word text-[clamp(2.4rem,11.4vw,2.9rem)] leading-[0.98] font-bold tracking-[-0.02em] text-balance sm:text-7xl lg:text-[5.5rem]" style={{ animationDelay: "120ms" }}>
+          <div>
+            <h2 id="lead" className="text-[2.4rem] leading-[1] font-bold tracking-[-0.02em] text-balance text-black sm:text-6xl lg:text-7xl">
               {lead.name}
             </h2>
-            <p className="mt-2.5 font-display text-lg font-semibold text-white/90 sm:mt-4 sm:text-2xl">({lead.title})</p>
+            <p className="mt-2 font-display text-xl font-semibold text-primary-600 sm:mt-3 sm:text-2xl">({lead.title})</p>
             <h3 className="sr-only">Contact Info:</h3>
-            <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:gap-3">
+            <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
               <a
                 href={`tel:${lead.phone.replace(/[^+\d]/g, "")}`}
-                className="inline-flex min-h-12 sm:min-h-13 items-center justify-center gap-2.5 rounded-full bg-primary-600 px-6 font-semibold whitespace-nowrap transition-colors hover:bg-primary-700"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-primary-600 px-6 font-semibold whitespace-nowrap text-white transition-colors hover:bg-primary-700"
               >
                 <Phone aria-hidden="true" className="size-5" />
                 {lead.phone}
               </a>
               <a
                 href={`mailto:${lead.email}`}
-                className="inline-flex min-h-12 sm:min-h-13 items-center justify-center gap-2.5 rounded-full border border-white/40 bg-black/40 px-6 font-semibold whitespace-nowrap transition-colors hover:border-white hover:bg-white hover:text-black"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-black px-6 font-semibold whitespace-nowrap text-black transition-colors hover:bg-black hover:text-white"
               >
                 <Mail aria-hidden="true" className="size-5" />
                 {lead.email}
               </a>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* About Dr. Abrar */}
-      <section aria-label={`About ${lead.name}`} className="py-10 sm:py-20 lg:py-28">
-        <Container className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-          <div>
-            <p className="text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-xl sm:leading-[1.75]">
+            <p className="mt-7 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:mt-10 sm:text-lg sm:leading-[1.75]">
               Dr. Muhammad Abrar is a renowned Winnipeg-based immigration lawyer and Manitoba immigration statistical analyst. He holds a PhD in Law
               from Glasgow University, UK and LLM &amp; LLB from IIUI. He has a book published by Oxford University Press (OUP) on Media Law. He has
               written numerous articles in well-known, scholarly, peer-reviewed, international journals and presented his research on different
@@ -96,23 +99,23 @@ export default function OurTeamPage() {
             </p>
             <Ext
               href={lead.profileUrl}
-              className="group mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border border-black px-6 font-semibold text-black transition-colors hover:bg-black hover:text-white"
+              className="group mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary-700 underline-offset-4 hover:underline"
             >
               Read more <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Ext>
+            <dl className="mt-5 border-t-2 border-black sm:mt-8">
+              {lead.facts.map((f, i) => {
+                const Icon = FACT_ICONS[i];
+                return (
+                  <div key={f.title} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-line py-5 sm:gap-x-5 sm:py-6">
+                    <Icon aria-hidden="true" className="row-span-2 size-8 text-primary-600 sm:size-9" strokeWidth={1.5} />
+                    <dt className="font-display text-xl leading-tight font-bold text-black sm:text-2xl">{f.title}</dt>
+                    <dd className="mt-1.5 leading-relaxed text-slate">{f.text}</dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
-          <dl className="self-start border-t-2 border-black">
-            {lead.facts.map((f, i) => {
-              const Icon = FACT_ICONS[i];
-              return (
-                <div key={f.title} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-line py-5 last:border-b-0 sm:gap-x-5 sm:py-7">
-                  <Icon aria-hidden="true" className="row-span-2 size-8 text-primary-600 sm:size-9" strokeWidth={1.5} />
-                  <dt className="font-display text-xl leading-tight font-bold text-black sm:text-2xl">{f.title}</dt>
-                  <dd className="mt-1.5 leading-relaxed text-slate">{f.text}</dd>
-                </div>
-              );
-            })}
-          </dl>
         </Container>
       </section>
 

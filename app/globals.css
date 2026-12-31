@@ -371,11 +371,6 @@ html:has(.team-dialog[open]) { overflow: hidden; }
 @keyframes team-dialog {
   from { opacity: 0; transform: translateY(16px); }
 }
-/* Lead portrait dissolves into the black section: at the foot on phones, at the sides on desktop */
-.team-portrait { mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 62%, transparent 98%); }
-@media (min-width: 1024px) {
-  .team-portrait { mask-image: linear-gradient(to right, transparent 4%, #000 34%, #000 80%, transparent); }
-}
 /* Province explorer: each panel eases in when it is chosen */
 .province-panel:not([hidden]) { animation: team-dialog 260ms ease-out; }
 /* Long tables on phones: first rows only until "Show all" is tapped (components/ui/PhoneShowMore.tsx) */
